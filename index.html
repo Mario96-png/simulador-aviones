@@ -133,7 +133,8 @@ loader.load(
   (gltf) => {
     const model = gltf.scene;
     model.scale.set(0.8, 0.8, 0.8);
-    model.rotation.y = Math.PI; // orientar correctamente
+    // Corrección de orientación (ajustada para que el morro apunte hacia adelante)
+    model.rotation.set(-Math.PI / 2, 0, 0);
     model.traverse((child) => {
       if (child.isMesh) {
         child.castShadow = true;
