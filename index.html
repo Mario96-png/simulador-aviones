@@ -5110,9 +5110,9 @@ bodyPos=(inversePlane*modelMatrix*vec4(position,1.)).xyz;`,
         const plume = pg === 2 ? 0.55 + heat * 2.2 : 0.18 + heat * 0.35;
         (flame.scale.set(pg === 2 ? 0.8 + heat : 0.35, plume, pg === 2 ? 0.8 + heat : 0.35), (flame.material.opacity = 0.2 + heat * 0.75), (glow.intensity = heat * (pg === 2 ? 8 : 1.4)));
         (flameR.scale.copy(flame.scale), (flameR.material.opacity = flame.material.opacity));
-        if (pg) {
-          const root = YE[pg].root;
-          for (const name of ["gear_main_L", "gear_main_R", "gear_tail", "gear_nose", "gear_door_main_L", "gear_door_main_R", "gear_door_nose_L", "gear_door_nose_R"]) {
+        if (YE[pg]) {
+          const root = YE[pg].root || YE[pg];
+          for (const name of ["landing_gear", "gear_main_L", "gear_main_R", "gear_tail", "gear_nose", "gear_door_main_L", "gear_door_main_R", "gear_door_nose_L", "gear_door_nose_R"]) {
             const part = root.getObjectByName(name);
             if (part) part.visible = !gearUp;
           }
@@ -7509,7 +7509,7 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
     if (e.repeat) return;
     if (e.code === "KeyK") cycleWeather();
     if (e.code === "KeyZ") ((flaps = flaps ? 0 : 1), Cg(flaps ? "Flaps fuera" : "Flaps dentro", 1.6));
-    if (e.code === "KeyX" && pg) ((gearUp = !gearUp), sayRadio(gearUp ? "Tren arriba" : "Tren abajo"));
+    if (e.code === "KeyX" && pg != null) ((gearUp = !gearUp), sayRadio(gearUp ? "Tren arriba" : "Tren abajo"));
     if (e.code === "KeyY") sayRadio(LB.ground ? "Torre Altis: autorizado a despegar" : "Torre Altis: continúe en frecuencia");
   });
 
