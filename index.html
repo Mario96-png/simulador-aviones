@@ -4833,7 +4833,7 @@ void main() {
       D = 1 - $g(A, 0, 9),
       C = ((0.25 + 4.95 * zB(Q, -0.27, 0.27)) * (1 - g) + 0.48 * Math.sin(2 * Q) * g) * (1 + 0.09 * D),
       E = 0.031 + 0.052 * C * C * (1 - 0.52 * D) + g * (0.15 + 1.22 * Math.sin(Q) ** 2);
-    return { cl: C + flaps * 0.42, cd: E + flaps * 0.045 + (gearUp ? 0 : 0.012) };
+    return { cl: C + flaps * 0.42, cd: (E + flaps * 0.045 + (gearUp ? 0 : 0.012)) * (typeof gliderOn !== "undefined" && gliderOn ? 0.74 : 1) };
   }
   function pa(Q) {
     let A = (D, w, C, E) => zB(vQ(D) - vQ(w) + vQ(C) - vQ(E), -1, 1),
@@ -5110,9 +5110,9 @@ bodyPos=(inversePlane*modelMatrix*vec4(position,1.)).xyz;`,
         const plume = pg === 2 ? 0.55 + heat * 2.2 : 0.18 + heat * 0.35;
         (flame.scale.set(pg === 2 ? 0.8 + heat : 0.35, plume, pg === 2 ? 0.8 + heat : 0.35), (flame.material.opacity = 0.2 + heat * 0.75), (glow.intensity = heat * (pg === 2 ? 8 : 1.4)));
         (flameR.scale.copy(flame.scale), (flameR.material.opacity = flame.material.opacity));
-        if (pg) {
-          const root = YE[pg].root;
-          for (const name of ["gear_main_L", "gear_main_R", "gear_tail", "gear_nose", "gear_door_main_L", "gear_door_main_R", "gear_door_nose_L", "gear_door_nose_R"]) {
+        if (YE[pg]) {
+          const root = YE[pg].root || YE[pg];
+          for (const name of ["landing_gear", "gear_main_L", "gear_main_R", "gear_tail", "gear_nose", "gear_door_main_L", "gear_door_main_R", "gear_door_nose_L", "gear_door_nose_R"]) {
             const part = root.getObjectByName(name);
             if (part) part.visible = !gearUp;
           }
@@ -5869,6 +5869,7 @@ void main(){
     ["Radio de torre", "Y"],
     ["Estación · fallo · fantasma", "U", "I", ","],
     ["Repetición · escuela", ".", "/"],
+    ["Contrato · planeador · hidro", "8", "9", "0"],
     ["Sonido / m\xFAsica / pantalla completa", "M", "J", "F"],
     ["Modo foto (oculta el panel)", "O"],
   ];
@@ -7509,55 +7510,130 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
     if (e.repeat) return;
     if (e.code === "KeyK") cycleWeather();
     if (e.code === "KeyZ") ((flaps = flaps ? 0 : 1), Cg(flaps ? "Flaps fuera" : "Flaps dentro", 1.6));
-    if (e.code === "KeyX" && pg) ((gearUp = !gearUp), sayRadio(gearUp ? "Tren arriba" : "Tren abajo"));
+    if (e.code === "KeyX" && pg != null) ((gearUp = !gearUp), sayRadio(gearUp ? "Tren arriba" : "Tren abajo"));
     if (e.code === "KeyY") sayRadio(LB.ground ? "Torre Altis: autorizado a despegar" : "Torre Altis: continúe en frecuencia");
   });
 
   const extras = document.createElement("div");
   extras.id = "extras";
-  extras.innerHTML = '<b>Bloques</b><button data-x="season">Estación</button><button data-x="fail">Fallo motor</button><button data-x="ghost">Fantasma</button><button data-x="replay">Repetición</button><button data-x="school">Escuela</button><button data-x="contract">Contrato</button><button data-x="glider">Planeador</button><button data-x="sea">Hidro</button><div id="extraNote">Valle listo</div>';
+  extras.innerHTML = '<div class="extraHead"><b>Bloques</b><button type="button" id="extraFold">Ocultar</button></div><div id="extraBody"><button data-x="season">Estación</button><button data-x="fail">Fallo motor</button><button data-x="ghost">Fantasma</button><button data-x="replay">Repetición</button><button data-x="school">Escuela</button><button data-x="contract">Contrato</button><button data-x="glider">Planeador</button><button data-x="sea">Hidro</button><div id="extraMoney">Bolsa 0</div><div id="extraCheck"></div><div id="extraNote">Valle listo</div></div>';
   document.body.append(extras);
   const extraStyle = document.createElement("style");
-  extraStyle.textContent = "#extras{position:fixed;left:16px;top:92px;z-index:5;background:#0b1a28d9;color:#fff;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:4px;width:148px;font:12px Manrope,sans-serif}#extras button{background:#173044;color:#fff;border:1px solid #ffffff44;border-radius:8px;padding:4px 6px;cursor:pointer}#extraNote{opacity:.85;line-height:1.3}#seasonTint{position:fixed;inset:0;pointer-events:none;z-index:2}";
+  extraStyle.textContent = "#extras{position:fixed;left:16px;top:92px;z-index:5;background:#0b1a28e6;color:#fff;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;width:176px;font:12px Manrope,sans-serif}#extras .extraHead{display:flex;justify-content:space-between;align-items:center;gap:6px}#extras button{background:#173044;color:#fff;border:1px solid #ffffff44;border-radius:8px;padding:4px 6px;cursor:pointer;text-align:left}#extras button.on{background:#c9842a;color:#102033;border-color:#f0b429}#extraBody{display:flex;flex-direction:column;gap:4px}#extraNote,#extraCheck,#extraMoney{opacity:.92;line-height:1.35}#extraCheck{color:#f0d7a2;display:flex;flex-direction:column;gap:1px}#seasonTint{position:fixed;inset:0;pointer-events:none;z-index:2}#seasonBadge{position:fixed;right:16px;top:148px;z-index:5;background:#0b1a28cc;color:#fff;border-radius:10px;padding:6px 10px;font:12px Manrope,sans-serif}";
   document.head.append(extraStyle);
   const tint = document.createElement("div");
   tint.id = "seasonTint";
   document.body.append(tint);
+  const seasonBadge = document.createElement("div");
+  seasonBadge.id = "seasonBadge";
+  seasonBadge.textContent = "Verano";
+  document.body.append(seasonBadge);
   const seasons = [
-    ["verano", "transparent"],
-    ["otoño", "#c46a2266"],
-    ["invierno", "#d7ecff66"],
-    ["primavera", "#7dbe5555"],
+    ["Verano", "transparent"],
+    ["Otoño", "#c46a2233"],
+    ["Invierno", "#d7ecff40"],
+    ["Primavera", "#7dbe552e"],
   ];
-  let season = 0, engineFail = 0, savedFuel = 1, ghostOn = 0, replayOn = 0, schoolOn = 0, contractOn = 0, gliderOn = 0, seaOn = 0, money = 0;
+  let season = 0, engineFail = 0, savedFuel = 1, ghostOn = 0, ghostPlay = 0, replayOn = 0, schoolOn = 0, contractOn = 0, gliderOn = 0, seaOn = 0, money = 0;
   const track = [];
-  let replayAt = 0;
-  const ghost = new eg();
-  uB.add(ghost);
-  const ghostMat = new VB({ color: 0x9ad7ff, transparent: !0, opacity: 0.55 });
+  const ghostTrack = [];
+  let replayAt = 0, ghostAt = 0;
+  const ghostMat = new VB({ color: 0x9ad7ff, transparent: !0, opacity: 0.42 });
+  function makeCraft(mat) {
+    const g = new eg();
+    const body = new YB(new DD(1.4, 1.1, 7.2), mat);
+    const wing = new YB(new DD(11, 0.18, 1.8), mat);
+    const tail = new YB(new DD(3.4, 0.14, 1), mat);
+    tail.position.set(0, 0.3, 3.1);
+    g.add(body, wing, tail);
+    return g;
+  }
+  const ghostShip = makeCraft(ghostMat);
+  ghostShip.visible = !1;
+  uB.add(ghostShip);
+  const floats = new eg();
+  const floatMat = new VB({ color: 0xd9e7f2 });
+  [-2.2, 2.2].forEach((x) => {
+    const f = new YB(new DD(0.16, 0.1, 0.9), floatMat);
+    f.position.set(x * 0.28, -0.42, 0.1);
+    floats.add(f);
+  });
+  floats.visible = !1;
+  zg.add(floats);
+  function mark(name, on) {
+    const b = extras.querySelector('button[data-x="' + name + '"]');
+    if (b) b.classList.toggle("on", !!on);
+  }
   function note(text) { const n = document.getElementById("extraNote"); if (n) n.textContent = text; Cg(text, 2.4); }
+  function paintCheck() {
+    const box = document.getElementById("extraCheck");
+    if (!box) return;
+    if (!schoolOn) { box.textContent = ""; return; }
+    const steps = ["Despegar", "Subir a 1200 m", "Aterrizar con tren"];
+    box.innerHTML = steps.map((s, i) => "<div>" + (schoolStep > i ? "✓ " : schoolStep === i ? "→ " : "· ") + s + "</div>").join("");
+  }
   function setSeason() {
     season = (season + 1) % seasons.length;
     tint.style.background = seasons[season][1];
+    seasonBadge.textContent = seasons[season][0];
     note("Estación: " + seasons[season][0]);
   }
   function toggleFail() {
     engineFail = !engineFail;
-    if (engineFail) { savedFuel = LB.fuel; LB.fuel = 0; note("Fallo de motor"); }
-    else { LB.fuel = Math.max(savedFuel, 0.2); note("Motor recuperado"); }
+    if (engineFail) { savedFuel = LB.fuel; LB.fuel = 0; LB.throttle = 0; note("Fallo de motor · planea y aterriza"); }
+    else { LB.fuel = Math.max(savedFuel, 0.35); note("Motor recuperado"); }
+    mark("fail", engineFail);
   }
   function toggleGhost() {
-    ghostOn = !ghostOn;
-    if (ghostOn) { track.length = 0; note("Fantasma grabando"); }
-    else note("Fantasma en pantalla");
-    ghost.visible = !ghostOn;
+    if (!ghostOn && !ghostPlay) {
+      ghostOn = 1; ghostPlay = 0; ghostTrack.length = 0; ghostShip.visible = !1;
+      note("Fantasma grabando · pulsa otra vez para volar contra él");
+    } else if (ghostOn) {
+      ghostOn = 0; ghostPlay = ghostTrack.length > 2 ? 1 : 0; ghostAt = 0;
+      note(ghostPlay ? "Fantasma en vuelo" : "Grabación demasiado corta");
+    } else {
+      ghostPlay = 0; ghostShip.visible = !1; note("Fantasma guardado");
+    }
+    mark("ghost", ghostOn || ghostPlay);
   }
-  function toggleReplay() { replayOn = !replayOn; replayAt = 0; note(replayOn ? "Repetición" : "Fin de repetición"); }
-  function toggleSchool() { schoolOn = !schoolOn; note(schoolOn ? "Escuela: despega, sube a 1200 m y vuelve" : "Escuela cerrada"); }
-  function toggleContract() { contractOn = !contractOn; note(contractOn ? "Contrato: pasa por el anillo y cobra" : "Contrato cerrado"); }
-  function toggleGlider() { gliderOn = !gliderOn; note(gliderOn ? "Planeador: motor al mínimo" : "Motor normal"); }
-  function toggleSea() { seaOn = !seaOn; note(seaOn ? "Hidro: el agua ya no asusta" : "Avión de tierra"); }
-  extras.querySelectorAll("button").forEach((b) => b.onclick = () => ({ season: setSeason, fail: toggleFail, ghost: toggleGhost, replay: toggleReplay, school: toggleSchool, contract: toggleContract, glider: toggleGlider, sea: toggleSea }[b.dataset.x]()));
+  function toggleReplay() {
+    replayOn = !replayOn; replayAt = 0;
+    note(replayOn ? "Repetición del último tramo" : "Fin de repetición");
+    mark("replay", replayOn);
+  }
+  function toggleSchool() {
+    schoolOn = !schoolOn; schoolStep = 0;
+    note(schoolOn ? "Escuela: despega, sube a 1200 m y aterriza con el tren abajo" : "Escuela cerrada");
+    mark("school", schoolOn); paintCheck();
+  }
+  function placeContract() {
+    const x = 380 + (money % 3) * 40, z = -620;
+    ring.position.set(x, fg(x, z) + 90, z);
+  }
+  function toggleContract() {
+    contractOn = !contractOn;
+    if (contractOn) { contractDone = 0; placeContract(); note("Contrato: atraviesa el anillo dorado"); }
+    else note("Contrato cerrado");
+    mark("contract", contractOn);
+  }
+  function toggleGlider() {
+    gliderOn = !gliderOn;
+    if (gliderOn) { engineFail = 0; mark("fail", 0); }
+    note(gliderOn ? "Planeador: poco motor y menos resistencia" : "Motor normal");
+    mark("glider", gliderOn);
+  }
+  function toggleSea() {
+    seaOn = !seaOn; floats.visible = !!seaOn;
+    note(seaOn ? "Hidro: flotadores puestos, el agua es pista" : "Avión de tierra");
+    mark("sea", seaOn);
+  }
+  document.getElementById("extraFold").onclick = () => {
+    const body = document.getElementById("extraBody");
+    const hide = body.style.display !== "none";
+    body.style.display = hide ? "none" : "flex";
+    document.getElementById("extraFold").textContent = hide ? "Bloques" : "Ocultar";
+  };
+  extras.querySelectorAll("button[data-x]").forEach((b) => b.onclick = () => ({ season: setSeason, fail: toggleFail, ghost: toggleGhost, replay: toggleReplay, school: toggleSchool, contract: toggleContract, glider: toggleGlider, sea: toggleSea }[b.dataset.x]()));
   addEventListener("keydown", (e) => {
     if (e.repeat) return;
     if (e.code === "KeyU") setSeason();
@@ -7565,71 +7641,125 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
     if (e.code === "Comma") toggleGhost();
     if (e.code === "Period") toggleReplay();
     if (e.code === "Slash") toggleSchool();
+    if (e.code === "Digit8") toggleContract();
+    if (e.code === "Digit9") toggleGlider();
+    if (e.code === "Digit0") toggleSea();
   });
-  const strip = new YB(new DD(28, 0.4, 900), new VB({ color: 0x2b2f33 }));
+  const strip = new YB(new DD(28, 0.35, 900), new VB({ color: 0x2b2f33 }));
+  const stripe = new YB(new DD(1.1, 0.4, 860), new VB({ color: 0xf2f0e4 }));
   strip.position.set(340, 0, 0);
-  uB.add(strip);
-  const ring = new YB(new yw(18, 12, 8), new VB({ color: 0xffcc55, transparent: !0, opacity: 0.35 }));
+  stripe.position.set(340, 0.2, 0);
+  uB.add(strip, stripe);
+  const ring = new eg();
+  const ringMat = new VB({ color: 0xffcc55, transparent: !0, opacity: 0.9 });
+  for (let i = 0; i < 18; i++) {
+    const bit = new YB(new DD(3.2, 1.1, 1.1), ringMat);
+    const a = (i / 18) * Math.PI * 2;
+    bit.position.set(Math.cos(a) * 16, Math.sin(a) * 16, 0);
+    bit.rotation.z = a;
+    ring.add(bit);
+  }
   ring.visible = !1;
   uB.add(ring);
+  const schoolGate = new eg();
+  const gateMat = new VB({ color: 0x7ddea0, transparent: !0, opacity: 0.85 });
+  for (let i = 0; i < 14; i++) {
+    const bit = new YB(new DD(2.6, 1, 1), gateMat);
+    const a = (i / 14) * Math.PI * 2;
+    bit.position.set(Math.cos(a) * 14, Math.sin(a) * 14, 0);
+    schoolGate.add(bit);
+  }
+  schoolGate.visible = !1;
+  uB.add(schoolGate);
   const traffic = [0, 1].map((i) => {
-    const g = new eg();
-    const body = new YB(new DD(8, 1.2, 2.2), new VB({ color: i ? 0xd9e4ee : 0xe7c36a }));
-    g.add(body);
+    const g = makeCraft(new VB({ color: i ? 0xd9e4ee : 0xe7c36a }));
     uB.add(g);
     return g;
   });
   const cars = [0, 1, 2, 3].map((i) => {
-    const car = new YB(new DD(2.2, 1.1, 4.2), new VB({ color: [0xcc3333, 0xeeeeee, 0x3355aa, 0x222222][i] }));
+    const car = new eg();
+    const body = new YB(new DD(2.1, 0.8, 4.1), new VB({ color: [0xcc3333, 0xeeeeee, 0x3355aa, 0x222222][i] }));
+    const cabin = new YB(new DD(1.8, 0.6, 1.8), new VB({ color: 0x9ec4de }));
+    cabin.position.y = 0.6;
+    car.add(body, cabin);
     uB.add(car);
     return car;
   });
-  const replayShip = new YB(new DD(6, 1, 2), ghostMat);
+  const replayShip = makeCraft(ghostMat);
   replayShip.visible = !1;
   uB.add(replayShip);
   let placed = !1, schoolStep = 0, contractDone = 0;
+  function sampleAt(list, at) {
+    const i = Math.max(0, Math.min(list.length - 2, Math.floor(at)));
+    const f = at - i;
+    const a = list[i], b = list[i + 1];
+    return {
+      x: a.x + (b.x - a.x) * f,
+      y: a.y + (b.y - a.y) * f,
+      z: a.z + (b.z - a.z) * f,
+      yaw: a.yaw + (b.yaw - a.yaw) * f,
+    };
+  }
+  function pushSample(list) {
+    const last = list[list.length - 1];
+    if (last && Math.hypot(last.x - LB.pos.x, last.y - LB.pos.y, last.z - LB.pos.z) < 14) return;
+    list.push({ x: LB.pos.x, y: LB.pos.y, z: LB.pos.z, yaw: LB.yaw });
+    if (list.length > 700) list.shift();
+  }
   function tickExtras(dt) {
-    if (!placed && LB.ground) {
-      strip.position.y = LB.pos.y - 1.2;
-      cars.forEach((car, i) => { car.position.set(-18, LB.pos.y + 0.4, -200 + i * 40); });
+    if (!placed) {
+      const y = fg(340, 0);
+      strip.position.y = y + 0.25;
+      stripe.position.y = y + 0.45;
       placed = !0;
     }
-    if (engineFail) LB.fuel = 0;
-    if (gliderOn) LB.throttle = Math.min(LB.throttle, 0.12);
-    if (seaOn && LB.wet) LB.damage = 0;
-    if (track.length < 900 && (ghostOn || replayOn || track.length === 0 || performance.now() % 1 === 0)) {
-      if (!track.length || track[track.length - 1].distanceTo(LB.pos) > 18) track.push(LB.pos.clone());
+    if (engineFail) { LB.fuel = 0; LB.throttle = 0; }
+    if (gliderOn && !engineFail) LB.throttle = Math.min(LB.throttle, 0.16);
+    if (seaOn && LB.wet) LB.damage = Math.max(0, LB.damage - dt * 0.4);
+    pushSample(track);
+    if (ghostOn) pushSample(ghostTrack);
+    ghostShip.visible = !!ghostPlay && ghostTrack.length > 2;
+    if (ghostShip.visible) {
+      ghostAt = (ghostAt + dt * 18) % (ghostTrack.length - 1);
+      const p = sampleAt(ghostTrack, ghostAt);
+      ghostShip.position.set(p.x, p.y, p.z);
+      ghostShip.rotation.y = p.yaw;
     }
-    if (!ghostOn && track.length && ghost.children.length !== Math.min(track.length, 80)) {
-      while (ghost.children.length) ghost.remove(ghost.children[0]);
-      const step = Math.max(1, Math.floor(track.length / 80));
-      for (let i = 0; i < track.length; i += step) {
-        const dot = new YB(new yw(3.2, 6, 4), ghostMat);
-        dot.position.copy(track[i]);
-        ghost.add(dot);
-      }
-    }
-    replayShip.visible = !!replayOn && track.length > 1;
+    replayShip.visible = !!replayOn && track.length > 2;
     if (replayShip.visible) {
-      replayAt = (replayAt + dt * 8) % track.length;
-      replayShip.position.copy(track[Math.floor(replayAt)]);
+      replayAt = (replayAt + dt * 22) % (track.length - 1);
+      const p = sampleAt(track, replayAt);
+      replayShip.position.set(p.x, p.y + 2, p.z);
+      replayShip.rotation.y = p.yaw;
     }
-    const t = performance.now() * 0.00015;
+    const t = performance.now() * 0.00012;
     traffic.forEach((g, i) => {
-      const a = t + i * 2.2;
-      g.position.set(Math.sin(a) * (700 + i * 180), LB.pos.y + 40 + i * 25, Math.cos(a) * (900 + i * 120));
-      g.rotation.y = -a;
+      const a = t + i * 2.4;
+      const x = Math.sin(a) * (620 + i * 140);
+      const z = Math.cos(a) * (780 + i * 90);
+      g.position.set(x, fg(x, z) + 160 + i * 30, z);
+      g.rotation.y = -a + Math.PI / 2;
     });
-    if (placed) cars.forEach((car, i) => { car.position.z = ((performance.now() * 0.02 + i * 80) % 700) - 350; });
+    cars.forEach((car, i) => {
+      const z = ((performance.now() * 0.018 + i * 160) % 900) - 450;
+      const x = -36 - (i % 2) * 6;
+      car.position.set(x, fg(x, z) + 0.7, z);
+    });
     ring.visible = !!contractOn;
-    if (contractOn) {
-      ring.position.set(420, LB.pos.y + 30, -640);
-      if (!contractDone && LB.pos.distanceTo(ring.position) < 40) { contractDone = 1; money += 250; note("Contrato cobrado · " + money); }
+    ring.rotation.y = Math.PI / 2;
+    if (contractOn && !contractDone && LB.pos.distanceTo(ring.position) < 22) {
+      contractDone = 1; money += 250;
+      const cash = document.getElementById("extraMoney");
+      if (cash) cash.textContent = "Bolsa " + money;
+      note("Contrato cobrado · " + money);
+      setTimeout(() => { if (contractOn) { contractDone = 0; placeContract(); note("Nuevo contrato: otro anillo"); } }, 1600);
     }
+    schoolGate.visible = !!schoolOn && schoolStep === 2;
+    if (schoolGate.visible) schoolGate.position.set(0, fg(0, 520) + 40, 520);
     if (schoolOn) {
-      if (schoolStep === 0 && !LB.ground && LB.vel.length() > 32) { schoolStep = 1; note("Escuela: bien, sube a 1200 m"); }
-      else if (schoolStep === 1 && LB.pos.y > 1200) { schoolStep = 2; note("Escuela: ahora vuelve y aterriza"); }
-      else if (schoolStep === 2 && LB.ground && LB.vel.length() < 8) { schoolStep = 3; note("Escuela terminada"); }
+      if (schoolStep === 0 && !LB.ground && LB.vel.length() > 32) { schoolStep = 1; note("Escuela: bien, sube a 1200 m"); paintCheck(); }
+      else if (schoolStep === 1 && LB.pos.y > 1200) { schoolStep = 2; note("Escuela: vuelve por el anillo verde y aterriza"); paintCheck(); }
+      else if (schoolStep === 2 && LB.ground && LB.vel.length() < 8 && !gearUp) { schoolStep = 3; note("Escuela terminada"); paintCheck(); money += 100; const cash = document.getElementById("extraMoney"); if (cash) cash.textContent = "Bolsa " + money; }
     }
   }
   setInterval(() => tickExtras(0.05), 50);
