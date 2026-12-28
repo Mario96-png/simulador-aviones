@@ -1,2 +1,5 @@
-# simulador-aviones
-Simulador de aviones 3D en el navegador con Three.js
+# Altis
+
+Simulador de vuelo 3D en el navegador.
+
+Jugar: https://mario96-png.github.io/simulador-aviones/
