@@ -45,3 +45,22 @@ la fecha y datos del juego (avión, desafío, causa). La visita apunta además e
   petición. Para activarlo habría que poner una dirección propia en `endpoint` y `enabled: true`;
   antes de hacerlo hay que avisar al jugador en la página y, donde la ley lo exija, pedir su
   consentimiento.
+
+## Idiomas
+
+El juego está en **español** e **inglés**. El idioma inicial sigue al navegador (español si el
+navegador está en español; inglés en los demás casos). Se cambia en **Menú → Ajustes → Idioma**; la
+elección se guarda en `localStorage` (`altis.lang`) y la página se recarga. Para forzar un idioma
+en un enlace: `?lang=en` o `?lang=es`.
+
+Están traducidos el menú, los desafíos, los avisos, la radio de torre (texto y voz), la cabina, la
+lista de controles, los logros y los resultados. La pantalla de diagnóstico se queda en español.
+
+En `index.html` el español es el idioma del código; el diccionario inglés es el objeto `EN` y los
+textos pasan por la función `T`.
+
+## Móvil y pantalla táctil
+
+En pantallas táctiles aparecen una palanca (izquierda) y botones (derecha): Flaps, Tren, Vista,
+Humo, Soltar, Radio, − y + de potencia y Turbo/Freno. Los avisos nombran esos botones en vez de las
+teclas. En móvil en horizontal la cabina, la radio y los avisos se encogen para no taparse.
