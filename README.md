@@ -84,3 +84,49 @@ Todo se guarda en `localStorage` (clave `altis.save.v2`) y se ve desde el menú.
 
 Los tiempos de medalla de las misiones de carrera están puestos a partir de vuelos de prueba
 automáticos, no de jugadores reales: conviene ajustarlos cuando haya datos.
+
+## Preparado para CrazyGames (sin publicar)
+
+El juego **no está subido** a CrazyGames ni se ha aceptado ningún contrato. Queda listo para
+enviarlo cuando se decida. Requisitos de un lanzamiento básico
+([requisitos técnicos](https://docs.crazygames.com/requirements/technical/)) y cómo está el juego:
+
+| Requisito | Estado |
+| --- | --- |
+| Rutas relativas | Sí: `index.html` solo pide `models/*.b64`. |
+| Descarga inicial ≤ 50 MB (≤ 20 MB para la portada móvil) | Sí: todo el juego pesa unos 8,6 MB en 6 archivos. |
+| Funciona en Chrome y Edge | Probado en Chrome. **Edge no se ha podido probar** (usa el mismo motor). |
+| Teclado y ratón; táctil si se admite móvil | Sí: teclado, mando y controles táctiles. |
+| Sin anuncios | Sí: no hay ninguno. |
+| Sin enlaces a tiendas ni enlaces externos | Sí: la página no tiene enlaces. |
+| Sin peticiones a otros servidores | Sí: comprobado, cero peticiones externas. |
+| Selección de texto desactivada en móvil | Sí (`user-select: none`). |
+
+Para subirlo: comprimir `index.html` y la carpeta `models/` en un zip (sin `README.md`) y usar la
+vista previa del portal de desarrolladores antes de enviarlo.
+
+### Cómo integrar después el SDK de CrazyGames
+
+El adaptador ya está escrito en `index.html` y **apagado**: busca `CRAZYGAMES`. Mientras valga
+`enabled: false` no se carga nada de CrazyGames.
+
+1. Cambiar `var CRAZYGAMES = { enabled: !1, …` por `enabled: !0`. Solo en la copia que se sube a
+   CrazyGames: fuera de su plataforma el SDK no hace falta.
+2. Con eso el juego carga `https://sdk.crazygames.com/crazygames-sdk-v3.js`, llama a
+   `SDK.init()` y avisa de:
+   - `game.loadingStart()` / `game.loadingStop()` al cargar los modelos;
+   - `game.gameplayStart()` al empezar o reanudar un vuelo y `game.gameplayStop()` al abrir el
+     menú, pausar, ver resultados o estrellarse;
+   - `game.happytime()` al ganar un oro;
+   - el ajuste `muteAudio` de la plataforma, que silencia el juego y manda sobre el botón de sonido.
+3. Probarlo en la vista previa del portal. Aquí solo se ha probado con un SDK simulado, no con el
+   real.
+
+Para un lanzamiento completo CrazyGames pide además cosas que **no están hechas**:
+
+- Guardar el progreso con el módulo `data` del SDK (hoy se guarda en `localStorage`).
+- Que el jugador nuevo entre directamente a volar (hoy el juego abre en el menú).
+- No llamar al módulo de anuncios hasta que ellos lo activen. El adaptador no lo llama nunca.
+
+Documentación: [SDK HTML5 v3](https://docs.crazygames.com/sdk/html5-v3/intro) ·
+[eventos de juego](https://docs.crazygames.com/sdk/game/).
