@@ -1,22 +1,47 @@
 # Altis
 
-Simulador de vuelo 3D en el navegador.
+Simulador de vuelo 3D en el navegador: un valle, tres aviones, desafíos con medallas, escuela,
+emergencia, bomberos, clima, estaciones, cabina, radio y repetición.
 
 Jugar: https://mario96-png.github.io/simulador-aviones/
 
+No hay cuentas, pagos ni anuncios. El progreso se guarda en el navegador (`localStorage`).
+
 ## Archivos
 
-- `index.html` — el juego completo (código, estilos y tipografías).
+- `index.html` — el juego completo (código, estilos y tipografías). Es el único archivo de código.
 - `models/avioneta.b64`, `models/caza.b64`, `models/jet.b64` — los tres aviones (modelos CC0 de tevy.dev).
 - `models/basis_transcoder.js.b64`, `models/basis_transcoder.wasm.b64` — descompresor de texturas.
 
-El juego ya no descarga nada de otras webs: todo sale de esta carpeta.
-`models/modelo-32589.b64` y `models/modelo-32595.b64` ya no se usan y se pueden borrar.
+El juego no descarga nada de otras webs: todo sale de esta carpeta, con rutas relativas.
 
-## Controles principales
+## Controles
 
-Flechas o WASD para pilotar · Mayús/Ctrl potencia · Espacio turbo (frenos en tierra) ·
-Z flaps · X tren · K clima · U estación · C cámara · `.` repetición · P menú · H todos los controles.
+| Acción | Teclado | Pantalla táctil |
+| --- | --- | --- |
+| Morro arriba / abajo, alabeo | Flechas o W A S D | Palanca izquierda |
+| Timón | Q / E | Botones Q y E |
+| Potencia | Mayús / Ctrl | + / − |
+| Turbo en vuelo · frenos en tierra | Espacio | Turbo Freno |
+| Flaps (tres posiciones) | Z | Flaps |
+| Tren de aterrizaje (caza y jet) | X | Tren |
+| Cámara (exterior, lejana, cabina, libre) | C | Vista |
+| Humo acrobático | V | Humo |
+| Soltar carga o agua | B | Soltar |
+| Radio de torre | Y | Radio |
+| Clima · estación | K · U | Menú → Mundo |
+| Viento · hora | G · N | Menú → Mundo |
+| Avión | 1 · 2 · 3 | Menú → Avión o Hangar |
+| Reiniciar · pista · aproximación | R · T · L | Menú → Vuelo libre |
+| Repetición de los últimos 40 s | . (punto) | Menú → Ajustes → Repetición |
+| Menú / pausa · lista de controles | P o Esc · H | Botones de arriba |
+| Sonido · música · pantalla completa · modo foto | M · J · F · O | Botones de arriba / Ajustes |
+
+También funciona con mando: palanca izquierda para pilotar y gatillos para la potencia.
+
+Desde el menú, además: **Misiones del día**, **Carrera**, **Modo instructor**, **Piloto**
+(Cuaderno de vuelo, Logros, Hangar) y **Ajustes** (Asistencia, Música, Voz de torre, Controles,
+Repetición, Idioma).
 
 ## Medición anónima
 
@@ -162,3 +187,23 @@ Durante el vuelo avisa, con texto, sonido y —si está activada— voz, cuando 
 caza y el jet; la avioneta lo lleva fijo). Al terminar enseña un resumen: despegue, avisos de cada
 tipo, toma, velocidad al tocar, tiempo, una nota de 0 a 10 y un comentario. La lección se apunta
 en el cuaderno de vuelo.
+
+## Qué se ha comprobado y qué no
+
+Comprobado en Chrome (sin pantalla, con gráficos por software) sobre esta versión:
+
+- El menú carga en español y en inglés, por idioma del navegador y con el selector.
+- Despegue y aterrizaje con la avioneta, hechos por un piloto automático de pruebas en simulación
+  acelerada (no a mano en tiempo real).
+- Escuela, emergencia y bomberos aparecen y arrancan; los diez desafíos de siempre arrancan.
+- El cuaderno guarda un vuelo y lo muestra al recargar.
+- Las misiones del día aparecen y cambian con la fecha.
+- En 740 × 360 con pantalla táctil se ven la palanca y los once botones.
+- `?diag=1` muestra los eventos de medición.
+- Sin errores en la consola y sin peticiones a otros servidores.
+- Clima, estaciones, cabina, radio, tren, flaps y repetición siguen funcionando.
+
+No comprobado: Edge, Safari, móviles reales, sonido y voz (no se pueden oír en las pruebas), mando
+físico, rendimiento en equipos reales y el SDK real de CrazyGames (solo uno simulado). La lección
+del modo instructor se ha completado entera con la avioneta; con el caza y el jet se han probado
+los avisos, no un aterrizaje completo.
