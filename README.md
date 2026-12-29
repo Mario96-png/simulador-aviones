@@ -144,3 +144,21 @@ Lo que queda preparado en `index.html` (busca `HANGAR`):
   física salen de otra tabla (`Yg`) y una pintura no puede tocarlos. Hoy no se usa desde el menú.
 - Un comentario que recuerda que una compra futura necesitará una cuenta de jugador y una pasarela
   de pago de un tercero.
+
+## Modo instructor (un jugador, sin red)
+
+**Menú → Modo instructor → Lección: despegue y aterrizaje.** Se vuela con el avión que esté
+elegido. El «instructor» es el propio juego; no hay servidor, multijugador ni control compartido.
+
+1. Despegue por la pista 36 (hacia el norte).
+2. Subida recta hasta la altitud de circuito, siguiendo la flecha.
+3. Media vuelta por la derecha, sobre el lago, hasta rumbo sur.
+4. Ir al punto de aproximación y bajar.
+5. Final y toma en la pista (hacia el sur).
+6. Frenar hasta parar.
+
+Durante el vuelo avisa, con texto, sonido y —si está activada— voz, cuando el alumno va
+**demasiado bajo**, **demasiado rápido** o **sin tren** en la final (el tren solo cuenta con el
+caza y el jet; la avioneta lo lleva fijo). Al terminar enseña un resumen: despegue, avisos de cada
+tipo, toma, velocidad al tocar, tiempo, una nota de 0 a 10 y un comentario. La lección se apunta
+en el cuaderno de vuelo.
