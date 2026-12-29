@@ -73,8 +73,8 @@ button kbd{margin-left:auto}
 #touch{display:none;pointer-events:none}
 [hidden]{display:none!important}
 @media(max-width:1100px){
- .metric{min-width:115px;padding:0 15px}.label{letter-spacing:.9px;font-size:10px;gap:5px}
- #actions button{min-width:144px;padding:0 10px;gap:7px}#status{font-size:10px}
+ .metric{min-width:115px;padding:0 15px}.label{letter-spacing:.9px;font-size:11px;gap:5px}
+ #actions button{min-width:144px;padding:0 10px;gap:7px}#status{font-size:11px}
  #instruments{padding:15px 0}.value b{font-size:38px}
 }
 @media(max-width:880px){
@@ -88,14 +88,14 @@ button kbd{margin-left:auto}
  #map{position:absolute;bottom:84px;width:88px}#actions{position:absolute;bottom:84px;right:0;gap:5px}
  #actions button{height:36px;min-width:36px;padding:6px}
  #instruments{position:relative;left:50%;padding:11px 0;max-width:100%;border-radius:13px}
- .metric{padding:0 2.2vw}.label{font-size:9px;letter-spacing:.5px}.label svg,#gauge{display:none}
+ .metric{padding:0 2.2vw}.label{font-size:11px;letter-spacing:.5px}.label svg,#gauge{display:none}
  #brief{bottom:108px;font-size:11px}
  .value{font-size:11px;gap:4px}.value b{font-size:28px}#safe{margin-left:0;width:6px;height:6px}
  #compass{top:5px;width:31vw}#tape{height:36px}#course{font-size:12px}
 }
 @media(max-width:580px){
  #compass{top:58px;width:70vw}#notice{top:25%}
- .metric{padding:0 1.85vw}.label{font-size:8px}.value b{font-size:24px}
+ .metric{padding:0 1.85vw}.label{font-size:11px}.value b{font-size:24px}
 }
 .touch #touch{display:flex;position:fixed;bottom:185px;left:12px;right:12px;justify-content:space-between}.touch #touch div{display:grid;grid-template-columns:repeat(3,42px);gap:3px;align-content:end}.touch #touch button{touch-action:none;padding:0;height:42px;font-size:19px;background:#102337aa}.touch #touch button.active{background:#ba701c}
 @media(max-height:540px){.touch #map{display:none}.touch #touch{bottom:86px}.touch #actions{display:none}}
@@ -107,7 +107,7 @@ h3 small{color:var(--amber);letter-spacing:.5px;margin-left:6px}
 @keyframes flash{0%{opacity:.75}100%{opacity:0}}
 #side{position:fixed;right:var(--pad);top:calc(var(--pad) + 58px);display:flex;flex-direction:column;align-items:flex-end;gap:9px;pointer-events:none}
 #scoreBox,#chal{padding:10px 15px 11px;min-width:176px;text-align:right;border-radius:14px}
-#scoreBox .label,#chal .label{justify-content:flex-end;font-size:10px}
+#scoreBox .label,#chal .label{justify-content:flex-end;font-size:11px}
 #hiScore{color:#9fb3c6;font-weight:700;letter-spacing:.4px}
 #score,#chalTime{display:block;font:600 34px/1.05 Digits;font-variant-numeric:tabular-nums}
 #score.bump{animation:bump .35s ease-out}
@@ -125,7 +125,7 @@ h3 small{color:var(--amber);letter-spacing:.5px;margin-left:6px}
 .toast{background:#0b192bf2;border:1px solid #ffbc4588;border-radius:13px;padding:9px 14px 10px 12px;display:flex;gap:11px;align-items:center;max-width:290px;text-align:left;animation:toast 5s both;box-shadow:0 5px 22px #03112566}
 .toast i{font-style:normal;font-size:22px;width:28px;text-align:center}
 .toast b{display:block;font-size:13px}.toast span{font-size:11px;color:#b9c9d8}
-.toast small{display:block;font-size:9px;letter-spacing:1.4px;color:var(--amber);font-weight:800;text-transform:uppercase}
+.toast small{display:block;font-size:11px;letter-spacing:1.4px;color:var(--amber);font-weight:800;text-transform:uppercase}
 @keyframes toast{0%{transform:translateX(120%);opacity:0}6%,90%{transform:none;opacity:1}100%{transform:translateX(120%);opacity:0}}
 #pops{position:fixed;left:50%;top:31%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;text-align:center}
 .pop,#live{font:italic 900 25px Barlow;letter-spacing:1px;text-transform:uppercase;color:#fff;text-shadow:0 2px 0 #0b1b2d,0 0 14px #06132099;white-space:nowrap}
@@ -174,14 +174,14 @@ h3 small{color:var(--amber);letter-spacing:.5px;margin-left:6px}
 #rankName{display:block;font-weight:800;font-size:13px}
 #xpBar{display:block;height:5px;border-radius:3px;background:#ffffff22;margin:5px 0 3px;overflow:hidden}
 #xpBar i{display:block;height:100%;background:var(--amber);border-radius:3px}
-#xpText{color:#9fb3c6;font-size:10px;letter-spacing:.4px}
+#xpText{color:#9fb3c6;font-size:11px;letter-spacing:.4px}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .row2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #chalList,#careerList,#dailyList,#shortList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#dailyList{grid-template-columns:1fr}
 #chalList button,#careerList button,#dailyList button,#shortList button,#lessonRow button{height:48px!important;width:100%;justify-content:flex-start;text-align:left;gap:10px!important;min-width:0;overflow:hidden}
 #chalList button:last-child:nth-child(odd),#careerList button:last-child:nth-child(odd){grid-column:span 2}
 .cm{flex:none;width:26px;height:26px;border-radius:50%;background:var(--mc,#ffffff1c);border:1px solid #fff3;box-shadow:inset 0 -3px 0 #0003;display:grid;place-content:center;font:italic 900 13px Barlow;color:#142230}
-.ct{display:flex;flex-direction:column;min-width:0;white-space:nowrap}.ct>span{overflow:hidden;text-overflow:ellipsis}.ct small{font-weight:600;color:#9fb3c6;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct{display:flex;flex-direction:column;min-width:0;white-space:nowrap}.ct>span{overflow:hidden;text-overflow:ellipsis}.ct small{font-weight:600;color:#9fb3c6;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 button.sel{border-color:var(--amber);background:#3a2f1ccc;color:var(--amber)}
 #achList{text-align:left;margin:10px 0 14px;display:grid;gap:5px}
 .ach{display:flex;gap:11px;align-items:center;padding:7px 10px;border-radius:11px;background:#ffffff0a;opacity:.5}
@@ -197,7 +197,7 @@ body.photo #radio,body.photo header,body.photo footer,body.photo #compass,body.p
 }
 @media(max-width:880px){
  #side{top:calc(var(--pad) + 46px)}#scoreBox,#chal{min-width:0;padding:6px 10px}#score,#chalTime{font-size:22px}
- #scoreBox .label,#chal .label{font-size:8px}#mult,#pend{font-size:15px}
+ #scoreBox .label,#chal .label{font-size:11px}#mult,#pend{font-size:15px}
  .toast{max-width:230px}#count{font-size:100px}
 }
 @media(max-width:720px),(max-height:490px){
@@ -209,16 +209,16 @@ body.photo #radio,body.photo header,body.photo footer,body.photo #compass,body.p
  #side{top:104px}.row3,.row2{grid-template-columns:repeat(2,minmax(0,1fr))}#chalList,#careerList,#dailyList,#shortList{grid-template-columns:1fr}
  #chalList button:last-child:nth-child(odd),#careerList button:last-child:nth-child(odd){grid-column:auto}
 }
-.touch #touch{align-items:flex-end}.touch #touch div.pad{display:grid;grid-template-columns:repeat(3,46px);gap:4px;align-content:end}.touch #touch div.left{display:flex;flex-direction:column;gap:6px;align-items:center}.touch #touch div.yaw{display:flex;gap:40px}.touch #touch button{touch-action:none;padding:0;height:44px;min-width:46px;font-size:17px;background:#102337aa}.touch #touch button.wide{font-size:10.5px;letter-spacing:.3px}
+.touch #touch{align-items:flex-end}.touch #touch div.pad{display:grid;grid-template-columns:repeat(3,46px);gap:4px;align-content:end}.touch #touch div.left{display:flex;flex-direction:column;gap:6px;align-items:center}.touch #touch div.yaw{display:flex;gap:40px}.touch #touch button{touch-action:none;padding:0;height:44px;min-width:46px;font-size:17px;background:#102337aa}.touch #touch button.wide{font-size:11px;letter-spacing:.3px}
 @media(max-width:580px){
- #brief{position:fixed;top:168px;bottom:auto;font-size:10.5px;gap:10px;padding:6px 11px}
+ #brief{position:fixed;top:168px;bottom:auto;font-size:11px;gap:10px;padding:6px 11px}
 }
 #loadTrack{display:block;width:220px;height:4px;border-radius:2px;background:#ffffff22;margin:16px auto 0;overflow:hidden}#loadBar{display:block;height:100%;width:4%;background:var(--amber);border-radius:2px;transition:width .3s}
 /* ───── Altis 3 ───── */
 .row2.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 #wx{color:#9fd8ff!important}#wx:empty{display:none}
 #radio{position:fixed;left:var(--pad);top:calc(var(--pad) + 58px);max-width:330px;padding:9px 14px 10px;border-radius:14px;font-size:13px;line-height:1.35;pointer-events:none;border-left:3px solid var(--amber)}
-#radio b{display:block;font-size:9px;letter-spacing:1.6px;color:var(--amber);margin-bottom:2px}
+#radio b{display:block;font-size:11px;letter-spacing:1.6px;color:var(--amber);margin-bottom:2px}
 #radio.in{animation:radioIn .35s ease-out}
 @keyframes radioIn{0%{transform:translateX(-14px);opacity:0}100%{transform:none;opacity:1}}
 #cabin{position:fixed;inset:0;pointer-events:none}
@@ -258,7 +258,7 @@ body.replay #impact,body.replay section,body.replay #count,body.replay #cabin{di
 /* ── Móvil en horizontal y pantalla táctil ── */
 .touchOnly{display:none}
 .touch .touchOnly{display:block}.touch #touch div.pad{grid-template-columns:repeat(3,48px)}
-@media(max-height:540px){.touch #radio{top:46px;max-width:200px;font-size:11px;line-height:1.3;padding:6px 10px 7px}.touch #radio span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.touch #notice{top:25%;max-width:40vw;font-size:12px;padding:8px 14px;line-height:1.3}.touch #chal{max-width:210px}.touch #chalProg{font-size:10.5px}.touch #touch button{height:40px}.touch #touch button.wide{font-size:10px}.touch #help{max-height:88vh;overflow:auto}}
+@media(max-height:540px){.touch #radio{top:46px;max-width:200px;font-size:11px;line-height:1.3;padding:6px 10px 7px}.touch #radio span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.touch #notice{top:25%;max-width:40vw;font-size:12px;padding:8px 14px;line-height:1.3}.touch #chal{max-width:210px}.touch #chalProg{font-size:11px}.touch #touch button{height:40px}.touch #touch button.wide{font-size:11px}.touch #help{max-height:88vh;overflow:auto}}
 @media(max-height:380px){.touch #radio{max-width:230px}.touch #radio span{-webkit-line-clamp:2}}
 
 /* ── Carrera, misiones del día y cuaderno de vuelo ── */
@@ -267,7 +267,7 @@ body.replay #impact,body.replay section,body.replay #count,body.replay #cabin{di
 #logPanel{width:min(560px,94vw);text-align:left}#logPanel h2 small,#hangarPanel h2 small{font-size:12px;font-weight:700;color:var(--amber);margin-left:8px;letter-spacing:.5px}
 #logTotals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
 #logTotals div{background:#ffffff0d;border-radius:11px;padding:8px 10px;min-width:0}
-#logTotals b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#logTotals span{font-size:10.5px;color:#9fb3c6}
+#logTotals b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#logTotals span{font-size:11px;color:#9fb3c6}
 #logList{display:grid;gap:4px;margin:0 0 14px;max-height:46vh;overflow:auto}
 #logList p{color:#b9c9d8;text-align:center;margin:18px 0}
 .lg{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 10px;border-radius:10px;background:#ffffff0a;font-size:12.5px}
@@ -278,15 +278,15 @@ body.replay #impact,body.replay section,body.replay #count,body.replay #cabin{di
 
 /* ── Hangar ── */
 #hangarPanel{width:min(620px,94vw);text-align:left}
-#hangarPanel h3{margin:14px 0 7px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#9fb3c6}
+#hangarPanel h3{margin:14px 0 7px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9fb3c6}
 #hangarPanel .hsub,#hangarPanel .hnote{color:#b9c9d8;font-size:12.5px;line-height:1.45;margin:4px 0 0}
 #hangarPanel .hnote{margin:10px 0 14px}
 #hgPlanes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .hg{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start!important;gap:4px!important;height:auto!important;padding:11px 6px 9px!important;border-radius:13px;text-align:center;min-width:0}
 div.hg{background:#ffffff08;border:1px dashed #ffffff2e}
 .hg svg{width:34px;height:34px;fill:#dfe9f2;stroke:none}.hg.soon svg{fill:#ffffff2b}
-.hg b{font-size:13px;white-space:nowrap}.hg small{font-size:10px;color:#9fb3c6;line-height:1.3;font-weight:600;min-height:26px}
-.hg em,.hp em{font-style:normal;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 7px;border-radius:99px;background:#ffffff14;color:#b9c9d8;white-space:nowrap}
+.hg b{font-size:13px;white-space:nowrap}.hg small{font-size:11px;color:#9fb3c6;line-height:1.3;font-weight:600;min-height:26px}
+.hg em,.hp em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 7px;border-radius:99px;background:#ffffff14;color:#b9c9d8;white-space:nowrap}
 .hg em.free{background:#57d98f26;color:#7fe3a8}.hg.sel{border-color:var(--amber)}.hg.sel em.free{background:#ffbc4530;color:var(--amber)}
 .hg.soon b,.hp.soon b{color:#9fb3c6}
 #hgPaints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -314,15 +314,18 @@ body.photo #coach,body.replay #coach,body.cabin #coach{display:none}
 button.hp{height:auto!important;text-align:left;justify-content:initial;cursor:pointer;border-style:solid}
 button.hp.sel{border-color:var(--amber)}.hp em.free{background:#57d98f26;color:#7fe3a8}button.hp.sel em.free{background:#ffbc4530;color:var(--amber)}
 .hp i.none{background:repeating-linear-gradient(45deg,#ffffff30 0 4px,transparent 4px 8px)}
-.hp.soon em{white-space:normal;text-transform:none;letter-spacing:0;font-size:10.5px;font-weight:700;border-radius:8px;line-height:1.25}
+.hp.soon em{white-space:normal;text-transform:none;letter-spacing:0;font-size:11px;font-weight:700;border-radius:8px;line-height:1.25}
 #hangarPanel h3 small{color:var(--amber);letter-spacing:.5px;margin-left:6px;text-transform:none}
 #hgBadges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:14px}
 .hb{padding:8px 6px;border-radius:12px;background:#ffffff08;border:1px dashed #ffffff2e;text-align:center;min-width:0;opacity:.5}
 .hb.got{opacity:1;border-style:solid;border-color:#57d98f66;background:#57d98f12}
 .hb i{font-style:normal;font-size:20px;display:block;filter:grayscale(1)}.hb.got i{filter:none}
-.hb b{display:block;font-size:11.5px;line-height:1.2;margin-top:2px}.hb small{display:block;font-size:10px;color:#9fb3c6;line-height:1.25;margin-top:2px}
+.hb b{display:block;font-size:11.5px;line-height:1.2;margin-top:2px}.hb small{display:block;font-size:11px;color:#9fb3c6;line-height:1.25;margin-top:2px}
 #hangarPanel{max-height:92dvh;overflow:auto}
 @media(max-width:620px){#hgBadges{grid-template-columns:repeat(2,minmax(0,1fr))}#hgPaints{grid-template-columns:1fr}}
+
+/* Texto mínimo de 11 px (requisito de legibilidad a 800 × 450) */
+h3 small,small{font-size:11px}
 </style>
 
 </head>
@@ -5484,7 +5487,6 @@ void main() {
     "la torre de control": "the control tower",
     "el puente": "the bridge",
     "el faro": "the lighthouse",
-    "la pista": "the runway",
     "el lago sur": "the south lake",
     "Pasa por el centro de cada encuadre para sacar la mejor foto": "Fly through the center of each frame to get the best shot",
     "¡Foto de portada!": "Cover shot!",
@@ -5492,17 +5494,12 @@ void main() {
     "Foto movida": "Blurry shot",
     "Siguiente": "Next",
     "Foto <b>{}</b>/{}<br>{}: {}": "Photo <b>{}</b>/{}<br>{}: {}",
-    "Viento cruzado de 12 m/s: apunta el morro al viento y aterriza hacia el sur": "12 m/s crosswind: point the nose into the wind and land heading south",
-    "EC-ALT, viento cruzado fuerte del oeste. Pista 18 libre. Con calma.": "EC-ALT, strong crosswind from the west. Runway 18 is clear. Take it easy.",
-    "Viento cruzado · pista a <b>{}</b> km": "Crosswind · runway <b>{}</b> km away",
     "Correo del valle": "Valley mail run",
     "Tres sacas, tres destinos y vuelta a casa": "Three mailbags, three stops and back home",
     "Rescate en el lago": "Lake rescue",
     "Recoge a tres náufragos rozando el agua": "Pick up three castaways by skimming the water",
     "Reportaje del valle": "Valley photo shoot",
-    "Cinco fotos: torre, puente, faro, pista y lago": "Five photos: tower, bridge, lighthouse, runway and lake",
     "Aterrizaje con viento": "Crosswind landing",
-    "Viento cruzado fuerte hasta la pista 18": "Strong crosswind all the way to runway 18",
     "Completa tu primer vuelo": "Complete your first flight",
     "Cartero del valle": "Valley mail pilot",
     "Completa «Correo del valle»": "Complete “Valley mail run”",
@@ -5524,6 +5521,13 @@ void main() {
     "Plata u oro en «Rescate en el lago»": "Silver or gold in “Lake rescue”",
     "Póntela en el hangar": "Apply it in the hangar",
     "Pintura desbloqueada": "Paint job unlocked",
+    "Cinco fotos: puente, faro, torre y los dos lagos": "Five photos: bridge, lighthouse, tower and both lakes",
+    "el lago norte": "the north lake",
+    "Vuelve y aterriza: apunta el morro al viento": "Head back and land: point the nose into the wind",
+    "Aterriza con viento cruzado": "Land in the crosswind",
+    "Viento cruzado de 12 m/s: rodea el faro y vuelve a aterrizar": "12 m/s crosswind: round the lighthouse and come back to land",
+    "EC-ALT, viento cruzado fuerte del oeste. Con calma.": "EC-ALT, strong crosswind from the west. Take it easy.",
+    "Rodea el faro y aterriza con viento cruzado": "Round the lighthouse and land in a crosswind",
   };
   var T = (s, ...v) => {
     const tpl = typeof s !== "string", k = tpl ? s.join("{}") : s, o = LANG === "en" ? EN[k] : void 0;
@@ -6725,6 +6729,7 @@ void main(){
   var le = document.createElement("canvas"),
     SA = yA("map").getContext("2d"),
     sD = yA("tape").getContext("2d"),
+    tapeW = 490,
     Te,
     et,
     ct = 0,
@@ -6799,6 +6804,8 @@ void main(){
     let A = (_n(Q) + 360) % 360;
     yA("course").textContent = String(Math.round(A) % 360).padStart(3, "0") + "°";
     let B = LANG === "en" ? ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] : ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
+    // El lienzo mide 980 px por dentro; en pantallas pequeñas se agranda la letra para que no baje de 11 px reales.
+    let kT = Math.max(1, 11.5 / (25 * Math.max(0.05, tapeW / 980)));
     (sD.clearRect(0, 0, 980, 96), (sD.textAlign = "center"), (sD.shadowBlur = 5), (sD.shadowColor = "#061527aa"));
     for (let g = -12; g <= 12; g++) {
       let D = (Math.round(A / 5) + g) * 5,
@@ -6807,8 +6814,8 @@ void main(){
         E = w % 15 === 0;
       ((sD.fillStyle = w % 90 === 0 ? "#ffca64" : "#fff"),
         sD.fillRect(C - 1, E ? 50 : 63, E ? 4 : 2, E ? 25 : 12),
-        (sD.font = w % 45 ? "500 25px Mono" : "800 28px Manrope"),
-        E && sD.fillText(B[w / 45] || String(w).padStart(3, "0"), C, 36));
+        (sD.font = w % 45 ? `500 ${Math.round(25 * kT)}px Mono` : `800 ${Math.round(28 * kT)}px Manrope`),
+        E && sD.fillText(B[w / 45] || String(w).padStart(3, "0"), C, 36 + (kT - 1) * 7));
     }
   }
   function Cg(Q, A = 3.5) {
@@ -9296,25 +9303,22 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       return best;
     };
     const HOME = { x: 0, y: FIELD + 2, z: 0 };
-    // Fase final común: volver, aterrizar en la pista y parar. Devuelve true cuando está parado.
-    const landHooks = (ready) => {
-      CH.onLand = (f, onRwy) => {
-        ready() && onRwy && (CH.data.down = !0);
-      };
-      CH.onBump = () => {
-        ready() && aglNow < 3 && onRunway() && (CH.data.down = !0);
-      };
+    // Fase final común: volver y parar dentro de la pista. Devuelve 1 (parado en la pista), -1 (parado
+    // fuera de ella más de dos segundos) o 0 (todavía no).
+    const stopped = (D, ready, dt) => {
+      if (!ready || !plane.ground || speedNow >= 1.5) return ((D.offT = 0), 0);
+      return onRunway() ? 1 : (D.offT = (D.offT || 0) + dt) > 2 ? -1 : 0;
     };
-    const stopped = (D) => D.down && plane.ground && speedNow < 1.5;
+    const offRunway = () => finish(0, [[T("Resultado"), T("Fuera de pista")]]);
     const condRow = () => [T("Estado del avión"), plane.damage > 0 ? T("con abolladuras") : T("impecable")];
 
     // 1 · Correo del valle: despega, suelta tres sacas en sus destinos y vuelve a aterrizar.
-    const MAIL = [[-420, 1200], [450, -2050], [-250, -3000]];
+    const MAIL = [[-420, 1200], [0, -2600], [1100, -1000]]; // valle sur, orilla norte y cerro del este
     PXK.mail = {
       start() {
         gt(!0);
         const stops = MAIL.map(([x, z]) => pad(x, z, 16761157, Math.max(fg(x, z), WATER + 0.4)));
-        ((CH.data = { stops, ret: reticle(16761157), bags: 6, got: 0, down: !1 }), landHooks(() => CH.data.got >= MAIL.length));
+        CH.data = { stops, ret: reticle(16761157), bags: 6, got: 0 };
         CH.onParcel = (q) => {
           const D = CH.data;
           let hit = null;
@@ -9334,48 +9338,53 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
         (speedNow > 2 || CH.t > 0) && (CH.t += dt);
         const t = nearest(D.stops);
         (impactPoint(D.ret.position), (D.ret.visible = !!t && D.bags > 0 && !plane.ground), D.ret.scale.setScalar(1 + 0.08 * Math.sin(now * 7)));
-        ((CH.target = t ? { x: t.x, y: t.y + 30, z: t.z } : HOME), (CH.marks = D.stops.filter((s) => !s.done).map((s) => ({ x: s.x, z: s.z, r: 6, col: "#ffbc45" }))));
+        ((CH.target = t ? { x: t.x, y: Math.max(t.y + 60, FIELD + 90), z: t.z } : HOME), (CH.marks = D.stops.filter((s) => !s.done).map((s) => ({ x: s.x, z: s.z, r: 6, col: "#ffbc45" }))));
         if (t && D.bags < 1 && !parcels.length) return finish(0, [[T("Resultado"), T("Sin sacas")], [T("Entregas"), `${D.got} / ${MAIL.length}`]]);
-        if (stopped(D)) return finish(Math.round(CH.t * 10) / 10, [[T("Entregas"), `${D.got} / ${MAIL.length}`], [T("Tiempo total"), fmtT(CH.t)], condRow()]);
+        const st = stopped(D, D.got >= MAIL.length, dt);
+        if (st < 0) return offRunway();
+        if (st > 0) return finish(Math.round(CH.t * 10) / 10, [[T("Entregas"), `${D.got} / ${MAIL.length}`], [T("Tiempo total"), fmtT(CH.t)], condRow()]);
       },
-      hud: (D) => [fmtT(CH.t), D.got >= MAIL.length ? (D.down ? T("Frena hasta parar") : T("Vuelve y aterriza")) : NOB(T`Entregas <b>${D.got}</b>/${MAIL.length} · sacas ${D.bags} · <b>B</b> suelta`)],
+      hud: (D) => [fmtT(CH.t), D.got >= MAIL.length ? (plane.ground ? T("Frena hasta parar") : T("Vuelve y aterriza")) : NOB(T`Entregas <b>${D.got}</b>/${MAIL.length} · sacas ${D.bags} · <b>B</b> suelta`)],
     };
 
     // 2 · Rescate en el lago: pasa rozando el agua sobre tres balsas para recoger a sus ocupantes y aterriza.
-    const RESCUE = [[1250, 500], [750, -1700], [1000, -3600]];
+    const RESCUE = [[750, -2800], [1000, -3900], [600, -1700]]; // en este orden: lago arriba y vuelta hacia la pista
     PXK.rescue = {
       start() {
         const rafts = RESCUE.map(([x, z]) => pad(x, z, 16737843, WATER + 0.5));
-        ((CH.data = { rafts, got: 0, down: !1, acc: 0 }), landHooks(() => CH.data.got >= RESCUE.length));
-        (spawnAir(500, FIELD + 240, 900, 1.2, spec().cruise), Cg(T("Pasa rozando el agua sobre cada balsa para recoger a los náufragos"), 8));
+        CH.data = { rafts, got: 0, acc: 0 };
+        (spawnAir(700, WATER + 110, -1450, 0, spec().cruise), Cg(T("Pasa rozando el agua sobre cada balsa para recoger a los náufragos"), 8));
         return !0;
       },
       frame(dt, d, D) {
         CH.t += dt;
-        const P = plane.pos, t = nearest(D.rafts);
+        const P = plane.pos, t = D.rafts.find((r) => !r.done), over = nearest(D.rafts);
         for (D.acc += dt * 5; D.acc > 1; D.acc--)
           for (const r of D.rafts) r.done || emit(tmpA.set(r.x, r.y + 3, r.z), tmpB.set(AM.x * 0.4 + (Math.random() - 0.5) * 2, 9 + Math.random() * 3, AM.z * 0.4 + (Math.random() - 0.5) * 2), 5, 6, 26, 1, 0.42, 0.12, 0.7, 0, 0.1);
-        if (t && Math.hypot(P.x - t.x, P.z - t.z) < 45 && aglNow < 14 && !plane.ground) {
-          ((t.done = !0), (t.g.visible = !1), D.got++, sfx.ring(D.got + 2), flash("#7df0b5"), pop(T("¡Náufrago a bordo!"), `${D.got}/${RESCUE.length}`, "big"), burst(tmpA.set(t.x, t.y + 2, t.z), 26, 8, 2, 5, 12, [0.95, 0.97, 1], 0.6, -3, 0.5));
+        if (over && Math.hypot(P.x - over.x, P.z - over.z) < 45 && aglNow < 14 && !plane.ground) {
+          ((over.done = !0), (over.g.visible = !1), D.got++, sfx.ring(D.got + 2), flash("#7df0b5"), pop(T("¡Náufrago a bordo!"), `${D.got}/${RESCUE.length}`, "big"), burst(tmpA.set(over.x, over.y + 2, over.z), 26, 8, 2, 5, 12, [0.95, 0.97, 1], 0.6, -3, 0.5));
           D.got >= RESCUE.length && Cg(T("Todos a bordo. Vuelve y aterriza en la pista."), 6);
         }
-        ((CH.target = t ? { x: t.x, y: t.y + 8, z: t.z } : HOME), (CH.marks = D.rafts.filter((r) => !r.done).map((r) => ({ x: r.x, z: r.z, r: 6, col: "#ff6a3d" }))));
-        if (stopped(D)) return finish(Math.round(CH.t * 10) / 10, [[T("Rescatados"), `${D.got} / ${RESCUE.length}`], [T("Tiempo total"), fmtT(CH.t)], condRow()]);
+        const nx = D.rafts.find((r) => !r.done);
+        ((CH.target = nx ? { x: nx.x, y: nx.y + 8, z: nx.z } : HOME), (CH.marks = D.rafts.filter((r) => !r.done).map((r) => ({ x: r.x, z: r.z, r: 6, col: "#ff6a3d" }))));
+        const st = stopped(D, D.got >= RESCUE.length, dt);
+        if (st < 0) return offRunway();
+        if (st > 0) return finish(Math.round(CH.t * 10) / 10, [[T("Rescatados"), `${D.got} / ${RESCUE.length}`], [T("Tiempo total"), fmtT(CH.t)], condRow()]);
       },
-      hud: (D) => [fmtT(CH.t), D.got >= RESCUE.length ? (D.down ? T("Frena hasta parar") : T("Vuelve y aterriza")) : T`Rescatados <b>${D.got}</b>/${RESCUE.length}<br>${T("Baja a menos de 14 m sobre la balsa")}`],
+      hud: (D) => [fmtT(CH.t), D.got >= RESCUE.length ? (plane.ground ? T("Frena hasta parar") : T("Vuelve y aterriza")) : T`Rescatados <b>${D.got}</b>/${RESCUE.length}<br>${T("Baja a menos de 14 m sobre la balsa")}`],
     };
 
-    // 3 · Reportaje: cinco encuadres (torre, puente, faro, pista y lago sur). Puntúa lo centrado que pasas.
+    // 3 · Reportaje: cinco encuadres (puente, faro, lago norte, torre y lago sur). Puntúa lo centrado que pasas.
     const SHOTS = [
-      [T("la torre de control"), [175, FIELD + 55, -91], [0.31, 0, -0.95], 28],
       [T("el puente"), [BR.xc, BR.top + 25, BR.z], [0, 0, -1], 24],
       [T("el faro"), [LH.x + 55, LH.top + 3, LH.z], [-0.22, 0, -0.97], 28],
-      [T("la pista"), [0, FIELD + 34, -500], [0, 0, 1], 28],
-      [T("el lago sur"), [1600, WATER + 40, 1700], [0.59, 0, 0.81], 30],
+      [T("el lago norte"), [950, WATER + 70, -3500], [0.3, 0, -0.95], 30],
+      [T("la torre de control"), [185, FIELD + 62, -91], [0.05, 0, 1], 28],
+      [T("el lago sur"), [1600, FIELD + 60, 1700], [0.59, 0, 0.81], 30],
     ];
     PXK.photo = {
       start(d) {
-        d.rings || ((d.rings = SHOTS.map(([, p, n, R]) => ({ p: new V3(...p), n: new V3(...n).normalize(), R }))), (d.start = { p: new V3(-150, FIELD + 130, 900), h: Math.atan2(325, 991) }));
+        d.rings || ((d.rings = SHOTS.map(([, p, n, R]) => ({ p: new V3(...p), n: new V3(...n).normalize(), R }))), (d.start = { p: new V3(760, FIELD + 150, 700), h: 0 }));
         (ringSetup(d), (CH.data = { pts: 0, shots: [] }), Cg(T("Pasa por el centro de cada encuadre para sacar la mejor foto"), 7));
         return !0;
       },
@@ -9394,34 +9403,37 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       hud: (D) => [`${D.pts} pts`, T`Foto <b>${Math.min(CH.idx + 1, SHOTS.length)}</b>/${SHOTS.length}<br>${T("Siguiente")}: ${SHOTS[Math.min(CH.idx, SHOTS.length - 1)][0]}`],
     };
 
-    // 4 · Aterrizaje con viento: llegada desde el norte con viento cruzado fuerte (el nivel 2 de Menú → Mundo).
+    // 4 · Circuito con viento: rodea el faro y aterriza con viento cruzado fuerte (el nivel 2 de
+    // Menú → Mundo). Puntúa la toma, no el tiempo.
     PXK.wind = {
       start() {
-        ((CH.data = { td: null, f: 100 }), (CH.target = { x: 0, y: FIELD, z: -571 }));
+        ((CH.data = { ph: 1, td: null, f: 100 }), (CH.target = { x: LH.x, y: LH.top + 40, z: LH.z }));
         CH.onLand = (f, onRwy, vs, drift, x, z) => {
-          (CH.data.td || (CH.data.td = { z, x, rw: onRwy }), (CH.data.f = Math.min(CH.data.f, f)));
+          CH.data.ph === 2 && (CH.data.td || (CH.data.td = { z, x, rw: onRwy }), (CH.data.f = Math.min(CH.data.f, f)));
         };
         CH.onBump = () => {
-          aglNow < 3 && (CH.data.td || (CH.data.td = { z: plane.pos.z, x: plane.pos.x, rw: onRunway() }), (CH.data.f = Math.min(CH.data.f, 30)));
+          CH.data.ph === 2 && aglNow < 3 && (CH.data.td || (CH.data.td = { z: plane.pos.z, x: plane.pos.x, rw: onRunway() }), (CH.data.f = Math.min(CH.data.f, 30)));
         };
-        (spawnAir(400, FIELD + 650, -6300, Math.PI, spec().cruise), Cg(T("Viento cruzado de 12 m/s: apunta el morro al viento y aterriza hacia el sur"), 8), radio(T("EC-ALT, viento cruzado fuerte del oeste. Pista 18 libre. Con calma.")));
+        (spawnAir(0, FIELD + 200, 700, 0, spec().cruise), Cg(T("Viento cruzado de 12 m/s: rodea el faro y vuelve a aterrizar"), 8), radio(T("EC-ALT, viento cruzado fuerte del oeste. Con calma.")));
         return !0;
       },
       frame(dt, d, D) {
+        const P = plane.pos;
         CH.t += dt;
+        if (D.ph === 1 && Math.hypot(P.x - LH.x, P.z - LH.z) < 230) ((D.ph = 2), (CH.target = HOME), sfx.ring(4), flash("#ffbc45"), pop(T("¡Faro rodeado!"), "", "big"), Cg(T("Vuelve y aterriza: apunta el morro al viento"), 6));
         if (D.td && plane.ground && speedNow < 1.5) {
           if (!D.td.rw || !onRunway()) return finish(0, [[T("Resultado"), T("Fuera de pista")]]);
-          const dz2 = Math.abs(D.td.z + 571), zone = clamp(1 - dz2 / 330, 0, 1), dmg = plane.damage > 0;
-          return finish(Math.max(1, Math.round(0.7 * D.f + 30 * zone) - (dmg ? 25 : 0)), [[T("Suavidad y centrado"), `${D.f} / 100`], [T("Distancia a la zona de contacto"), `${dz2.toFixed(0)} m`], [T("Daños"), dmg ? "−25" : T("ninguno")], [T("Tiempo"), fmtT(CH.t)]]);
+          const dz2 = Math.min(Math.abs(D.td.z - 571), Math.abs(D.td.z + 571)), zone = clamp(1 - dz2 / 330, 0, 1), dmg = plane.damage > 0;
+          return finish(Math.max(1, Math.round(0.7 * D.f + 30 * zone) - (dmg ? 25 : 0)), [[T("Suavidad y centrado"), `${D.f} / 100`], [T("Distancia a la zona de contacto"), `${dz2.toFixed(0)} m`], [T("Daños"), dmg ? "−25" : T("ninguno")], [T("Tiempo total"), fmtT(CH.t)]]);
         }
       },
-      hud: (D) => [`${Math.max(0, aglNow).toFixed(0)} m`, D.td ? T("Frena hasta parar") : T`Viento cruzado · pista a <b>${(Math.hypot(plane.pos.x, plane.pos.z) / 1000).toFixed(1).replace(".", DECSEP)}</b> km`],
+      hud: (D) => [fmtT(CH.t), D.td ? T("Frena hasta parar") : D.ph === 1 ? T("Rodea el faro") : T("Aterriza con viento cruzado")],
     };
     DEFS.push(
-      { id: "m_correo", short: !0, ghost: !0, name: T("Correo del valle"), plane: 0, kind: "mail", desc: T("Tres sacas, tres destinos y vuelta a casa"), lower: !0, medals: [330, 275, 235] },
-      { id: "m_rescate", short: !0, ghost: !0, name: T("Rescate en el lago"), plane: 0, kind: "rescue", desc: T("Recoge a tres náufragos rozando el agua"), lower: !0, medals: [300, 245, 205] },
-      { id: "m_foto", short: !0, ghost: !0, name: T("Reportaje del valle"), plane: 0, kind: "photo", desc: T("Cinco fotos: torre, puente, faro, pista y lago"), medals: [230, 340, 430] },
-      { id: "m_viento", short: !0, ghost: !0, name: T("Aterrizaje con viento"), plane: 0, kind: "wind", desc: T("Viento cruzado fuerte hasta la pista 18"), medals: [55, 72, 86], env: { wind: 2 } },
+      { id: "m_correo", short: !0, ghost: !0, name: T("Correo del valle"), plane: 0, kind: "mail", desc: T("Tres sacas, tres destinos y vuelta a casa"), lower: !0, medals: [360, 300, 255] },
+      { id: "m_rescate", short: !0, ghost: !0, name: T("Rescate en el lago"), plane: 0, kind: "rescue", desc: T("Recoge a tres náufragos rozando el agua"), lower: !0, medals: [310, 255, 215] },
+      { id: "m_foto", short: !0, ghost: !0, name: T("Reportaje del valle"), plane: 0, kind: "photo", desc: T("Cinco fotos: puente, faro, torre y los dos lagos"), medals: [230, 340, 430] },
+      { id: "m_viento", short: !0, ghost: !0, name: T("Aterrizaje con viento"), plane: 0, kind: "wind", desc: T("Rodea el faro y aterriza con viento cruzado"), medals: [50, 68, 84], env: { wind: 2 } },
     );
 
     // ───────────────────────── Recompensas: distintivos y pinturas ─────────────────────────
@@ -9510,7 +9522,7 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       staticBoxes,
       world,
       boot,
-      dev: { FIRST, badge, paintCheck, setPaint, SHOTS, MAIL, RESCUE, drop, LH, BR, TWR, NXh, WATER, FIELD, LESSON, applyPaint, HANGAR, finish, flight: () => FL, dailyFor, daily, addXP, rankOf, locked, traffic, RB, RP, PXK, setWeather, setSeason, startReplay, radio, S, CH, DEFS, save, touch, au, BAL, HUNT, BR, LH, hotAir: () => hotAir, boats: () => boats, birds: () => birds, ufo: () => ufo, startChallenge, free, course, spawnAir, state: () => ({ boost, boostOn, now, trauma, smokeOn, speedNow, aglNow }), setBoost: (v) => (boost = v) },
+      dev: { ghostMesh, FIRST, badge, paintCheck, setPaint, SHOTS, MAIL, RESCUE, drop, LH, BR, TWR, NXh, WATER, FIELD, LESSON, applyPaint, HANGAR, finish, flight: () => FL, dailyFor, daily, addXP, rankOf, locked, traffic, RB, RP, PXK, setWeather, setSeason, startReplay, radio, S, CH, DEFS, save, touch, au, BAL, HUNT, BR, LH, hotAir: () => hotAir, boats: () => boats, birds: () => birds, ufo: () => ufo, startChallenge, free, course, spawnAir, state: () => ({ boost, boostOn, now, trauma, smokeOn, speedNow, aglNow }), setBoost: (v) => (boost = v) },
     };
   })();
 
@@ -9563,6 +9575,7 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
     re = 0,
     Pt = !0;
   function Se() {
+    tapeW = yA("tape").clientWidth || 490;
     (je.setPixelRatio(Math.min(devicePixelRatio, 1.65, 1750 / innerWidth) * Cw),
       je.setSize(innerWidth, innerHeight, !1),
       (wB.aspect = innerWidth / innerHeight),
