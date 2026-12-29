@@ -17,3 +17,31 @@ El juego ya no descarga nada de otras webs: todo sale de esta carpeta.
 
 Flechas o WASD para pilotar · Mayús/Ctrl potencia · Espacio turbo (frenos en tierra) ·
 Z flaps · X tren · K clima · U estación · C cámara · `.` repetición · P menú · H todos los controles.
+
+## Medición anónima
+
+El juego apunta, **solo en el navegador del jugador**, seis tipos de evento:
+
+| Evento | Cuándo se apunta |
+| --- | --- |
+| `visit` | Al cargar la página. |
+| `flight_start` | Al empezar un vuelo (pista, aire, aproximación o un desafío). |
+| `challenge_start` | Al empezar un desafío. |
+| `challenge_end` | Al terminar un desafío (`ok`) o fallarlo (`fail`). |
+| `crash` | En cada choque, con su causa (`tierra`, `agua`, `globo`, `velocidad`, `trafico`). |
+| `abandon` | Al cerrar la página sin haber llegado a volar: `menu` (no empezó) o `runway` (en pista sin despegar). |
+
+No se pide ni se guarda nombre, correo ni ningún identificador de jugador. Con cada evento solo va
+la fecha y datos del juego (avión, desafío, causa). La visita apunta además el idioma del navegador
+(dos letras), el tamaño de la ventana y si la pantalla es táctil.
+
+- **Dónde está:** `localStorage`, clave `altis.metrics.v1` (últimos 500 eventos y totales).
+- **Cómo verlo:** abre el juego con `?diag=1` al final de la dirección
+  (`https://mario96-png.github.io/simulador-aviones/?diag=1`). La pantalla muestra totales,
+  porcentajes, desgloses y los últimos eventos, y permite descargar un JSON o borrar los datos.
+  Abrir esa pantalla no cuenta como visita.
+- **Envío a un servidor: apagado.** El código está preparado en `index.html` (busca
+  `METRICS_REMOTE`): hoy vale `{ enabled: false, endpoint: "" }` y el juego no hace ninguna
+  petición. Para activarlo habría que poner una dirección propia en `endpoint` y `enabled: true`;
+  antes de hacerlo hay que avisar al jugador en la página y, donde la ley lo exija, pedir su
+  consentimiento.
