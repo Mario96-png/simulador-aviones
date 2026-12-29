@@ -130,3 +130,17 @@ Para un lanzamiento completo CrazyGames pide además cosas que **no están hecha
 
 Documentación: [SDK HTML5 v3](https://docs.crazygames.com/sdk/html5-v3/intro) ·
 [eventos de juego](https://docs.crazygames.com/sdk/game/).
+
+## Hangar y cobro futuro (hoy no se cobra nada)
+
+**Menú → Piloto → Hangar** enseña los tres aviones actuales marcados como gratis, dos huecos de
+avión y tres pinturas marcados como «próximamente». No hay precios, botones de pago, anuncios ni
+suscripciones. El valle, los tres aviones, los desafíos y la escuela son gratis.
+
+Lo que queda preparado en `index.html` (busca `HANGAR`):
+
+- La lista de huecos y pinturas, para rellenarla más adelante.
+- `applyPaint`, que cambia solo el color de los materiales del avión. La potencia, el peso y la
+  física salen de otra tabla (`Yg`) y una pintura no puede tocarlos. Hoy no se usa desde el menú.
+- Un comentario que recuerda que una compra futura necesitará una cuenta de jugador y una pasarela
+  de pago de un tercero.
