@@ -64,3 +64,23 @@ textos pasan por la función `T`.
 En pantallas táctiles aparecen una palanca (izquierda) y botones (derecha): Flaps, Tren, Vista,
 Humo, Soltar, Radio, − y + de potencia y Turbo/Freno. Los avisos nombran esos botones en vez de las
 teclas. En móvil en horizontal la cabina, la radio y los avisos se encogen para no taparse.
+
+## Carrera, misiones del día y cuaderno de vuelo
+
+Todo se guarda en `localStorage` (clave `altis.save.v2`) y se ve desde el menú.
+
+- **Carrera.** El jugador gana experiencia (XP) con los desafíos: medallas nuevas, cada desafío
+  terminado, logros, globos y misiones del día. La XP sube el rango (seis rangos, de «Pasajero con
+  ínfulas» a «Leyenda con alas») y cada rango desbloquea una misión de carrera: *Valle a
+  contracorriente*, *Aterrizaje nocturno*, *Slalom bajo la lluvia*, *Emergencia en la nieve* y
+  *Carrera a reacción, de vuelta*. Son variantes de desafíos que ya existían (otro sentido, noche,
+  lluvia o nieve). Los diez desafíos de siempre, sus medallas y los logros siguen como estaban.
+- **Misiones del día.** Tres cada día, distintas según la fecha del dispositivo, hechas con los
+  desafíos de siempre: una de «completar», una de «bronce o más» y una de «plata o más», a veces con
+  lluvia, viento, otra estación u otra hora. Hay que empezarlas desde su botón. Cada una da 250 XP y
+  las tres juntas 300 XP más.
+- **Cuaderno de vuelo** (Menú → Piloto). Apunta cada vuelo: fecha, avión, duración, modo o desafío
+  y resultado (aterrizaje, accidente, medalla…). Guarda los últimos 100 y los totales.
+
+Los tiempos de medalla de las misiones de carrera están puestos a partir de vuelos de prueba
+automáticos, no de jugadores reales: conviene ajustarlos cuando haya datos.

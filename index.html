@@ -160,8 +160,8 @@ h3 small{color:var(--amber);letter-spacing:.5px;margin-left:6px}
 #impact{width:min(400px,92vw)}
 #impact p{margin:0 0 14px;color:#c6d6e5;line-height:1.5}
 #impact button{width:100%;margin-top:6px}
-#results,#achPanel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,92vw);padding:22px 24px;border-radius:22px;text-align:center;max-height:91dvh;overflow:auto;--glass:#0b192bf2}
-#results h2,#achPanel h2{margin:0 0 4px;font-size:24px}
+#results,#achPanel,#logPanel,#hangarPanel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,92vw);padding:22px 24px;border-radius:22px;text-align:center;max-height:91dvh;overflow:auto;--glass:#0b192bf2}
+#results h2,#achPanel h2,#logPanel h2,#hangarPanel h2{margin:0 0 4px;font-size:24px}
 #results p{margin:0 0 12px;color:#c6d6e5}
 #results button{width:100%;margin-top:6px;height:40px}
 #resMedal{width:84px;height:84px;margin:0 auto 10px;border-radius:50%;display:grid;place-content:center;font:italic 900 34px Barlow;color:#142230;background:var(--mc,#5d6f80);box-shadow:inset 0 -6px 0 #0003,inset 0 3px 0 #fff5,0 0 30px var(--mc,transparent)}
@@ -184,9 +184,9 @@ h3 small{color:var(--amber);letter-spacing:.5px;margin-left:6px}
 #xpText{color:#9fb3c6;font-size:10px;letter-spacing:.4px}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .row2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-#chalList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-#chalList button{height:48px!important;justify-content:flex-start;text-align:left;gap:10px!important;min-width:0;overflow:hidden}
-#chalList button:last-child:nth-child(odd){grid-column:span 2}
+#chalList,#careerList,#dailyList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#dailyList{grid-template-columns:1fr}
+#chalList button,#careerList button,#dailyList button{height:48px!important;justify-content:flex-start;text-align:left;gap:10px!important;min-width:0;overflow:hidden}
+#chalList button:last-child:nth-child(odd),#careerList button:last-child:nth-child(odd){grid-column:span 2}
 .cm{flex:none;width:26px;height:26px;border-radius:50%;background:var(--mc,#ffffff1c);border:1px solid #fff3;box-shadow:inset 0 -3px 0 #0003;display:grid;place-content:center;font:italic 900 13px Barlow;color:#142230}
 .ct{display:flex;flex-direction:column;min-width:0;white-space:nowrap}.ct>span{overflow:hidden;text-overflow:ellipsis}.ct small{font-weight:600;color:#9fb3c6;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 button.sel{border-color:var(--amber);background:#3a2f1ccc;color:var(--amber)}
@@ -213,8 +213,8 @@ body.photo #radio,body.photo header,body.photo footer,body.photo #compass,body.p
  #pausePanel{padding:14px}#pausePanel button{font-size:12px}#pausePanel kbd{display:none}
 }
 @media(max-width:580px){
- #side{top:104px}.row3,.row2{grid-template-columns:repeat(2,minmax(0,1fr))}#chalList{grid-template-columns:1fr}
- #chalList button:last-child:nth-child(odd){grid-column:auto}
+ #side{top:104px}.row3,.row2{grid-template-columns:repeat(2,minmax(0,1fr))}#chalList,#careerList,#dailyList{grid-template-columns:1fr}
+ #chalList button:last-child:nth-child(odd),#careerList button:last-child:nth-child(odd){grid-column:auto}
 }
 @media(pointer:coarse){
  #touch{align-items:flex-end}
@@ -281,6 +281,21 @@ body.replay #impact,body.replay section,body.replay #count,body.replay #cabin{di
  #help{max-height:88vh;overflow:auto}
 }
 @media(pointer:coarse) and (max-height:380px){#radio{max-width:230px}#radio span{-webkit-line-clamp:2}}
+
+/* ── Carrera, misiones del día y cuaderno de vuelo ── */
+#careerList button.locked{opacity:.55;cursor:default}#careerList button.locked .cm{font:normal 12px system-ui;background:#ffffff14}
+#dailyList button .cm{font:900 14px Manrope;color:#0d2a1c}#dailyList button.done .cm{--mc:#57d98f}#dailyList button.done{border-color:#57d98f66}
+#logPanel{width:min(560px,94vw);text-align:left}#logPanel h2 small,#hangarPanel h2 small{font-size:12px;font-weight:700;color:var(--amber);margin-left:8px;letter-spacing:.5px}
+#logTotals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+#logTotals div{background:#ffffff0d;border-radius:11px;padding:8px 10px;min-width:0}
+#logTotals b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#logTotals span{font-size:10.5px;color:#9fb3c6}
+#logList{display:grid;gap:4px;margin:0 0 14px;max-height:46vh;overflow:auto}
+#logList p{color:#b9c9d8;text-align:center;margin:18px 0}
+.lg{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 10px;border-radius:10px;background:#ffffff0a;font-size:12.5px}
+.lg .ld{color:#9fb3c6;font-size:11px}.lg .lm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lg .lm small{color:#9fb3c6;font-size:11px}
+.lg .lr{font-weight:700;text-align:right;font-size:12px}.lg .lr.good{color:#7fe3a8}.lg .lr.bad{color:#ff8a7a}
+#logPanel .primary,#hangarPanel .primary{width:100%}
+@media(max-width:580px){.lg{grid-template-columns:70px minmax(0,1fr) auto}}
 </style>
 
 </head>
@@ -360,8 +375,17 @@ body.replay #impact,body.replay section,body.replay #count,body.replay #cabin{di
     <button id="takeoff">Desde la pista <kbd>T</kbd></button>
     <button id="approach">Aproximación <kbd>L</kbd></button>
   </div>
+  <h3>Misiones del día <small id="dailyCount"></small></h3>
+  <div id="dailyList"></div>
   <h3>Desafíos <small id="medalCount"></small></h3>
   <div id="chalList"></div>
+  <h3>Carrera <small id="careerInfo"></small></h3>
+  <div id="careerList"></div>
+  <h3>Piloto</h3>
+  <div class="row3" id="pilotRow">
+    <button id="logBtn">Cuaderno de vuelo</button>
+    <button id="achBtn">Logros</button>
+  </div>
   <h3>Avión</h3>
   <div class="row3" id="shipRow"></div>
   <h3>Mundo</h3>
@@ -376,7 +400,6 @@ body.replay #impact,body.replay section,body.replay #count,body.replay #cabin{di
     <button id="assistBtn">Asistencia</button>
     <button id="musicBtn">Música</button>
     <button id="voiceBtn">Voz de torre</button>
-    <button id="achBtn">Logros</button>
     <button id="bindingsButton">Controles <kbd>H</kbd></button>
     <button id="replayBtn">Repetición <kbd>.</kbd></button>
     <button id="langBtn">Idioma: Español</button>
@@ -387,6 +410,13 @@ body.replay #impact,body.replay section,body.replay #count,body.replay #cabin{di
   <div id="achList"></div>
   <button class="primary" id="closeAch">Volver</button>
 </section>
+<section id="logPanel" class="glass" hidden>
+  <h2>Cuaderno de vuelo <small id="logCount"></small></h2>
+  <div id="logTotals"></div>
+  <div id="logList"></div>
+  <button class="primary" id="closeLog">Volver</button>
+</section>
+<section id="hangarPanel" class="glass" hidden></section>
 <section id="help" class="glass" hidden>
   <h2>Controles de vuelo</h2><div id="bindings"></div>
   <p>Para despegar, da plena potencia y tira suavemente del mando a 115 km/h. Si entras en pérdida, baja el morro para recuperar velocidad.</p>
@@ -4788,7 +4818,7 @@ void main() {
     q && (l = q[1]);
     return l === "es" || l === "en" ? l : /^es\b/i.test(navigator.language || "es") ? "es" : "en";
   })();
-  var EN = {"Avioneta":"Light plane","Caza":"Fighter","Impacto leve · Daños parciales":"Light impact · Partial damage","Amerizaje correcto":"Clean water landing","Aterrizaje de panza · tren arriba":"Belly landing · gear up","Aterrizaje correcto · {} puntos":"Good landing · {} points","Aterrizaje correcto":"Good landing","Acelera con Mayús · A 115 km/h pulsa ↓":"Throttle up with Shift · At 115 km/h press ↓","Pérdida":"Stall","Sin pérdida":"No stall","Exterior":"Chase","Lejana":"Far","Cabina":"Cockpit","Libre":"Free","En pausa":"Paused","Impacto":"Impact","Sin motor":"Engine out","Daños":"Damage","En el agua":"On water","En tierra":"On ground","En vuelo":"In flight","PÉRDIDA · Baja el morro":"STALL · Lower the nose","Morro arriba / abajo":"Nose up / down","Alabeo izquierda / derecha":"Roll left / right","Timón izquierda / derecha":"Rudder left / right","Subir / bajar potencia":"Throttle up / down","Mayús":"Shift","Turbo en vuelo · frenos en tierra":"Boost in flight · brakes on ground","Espacio":"Space","Humo acrobático":"Aerobatic smoke","Soltar carga":"Drop cargo","Cambiar cámara · girarla":"Change camera · orbit it","Arrastrar":"Drag","Menú / controles":"Menu / controls","Reiniciar · pista · aproximación":"Restart · runway · approach","Viento / hora / avión":"Wind / time / aircraft","Clima · estación":"Weather · season","Flaps · tren de aterrizaje":"Flaps · landing gear","Radio de torre":"Tower radio","Repetición de la jugada":"Instant replay","Continuar (P)":"Resume (P)","Menú (P)":"Menu (P)","Pantalla completa no disponible":"Fullscreen not available","Viento {} m/s":"Wind {} m/s","Viento en calma":"Calm wind","Silenciar":"Mute","Activar sonido":"Turn sound on","Mando conectado · palanca izq. para pilotar, gatillos para la potencia":"Gamepad connected · left stick to fly, triggers for throttle","Humo":"Smoke","Soltar":"Drop","Vista":"View","Turbo Freno":"Boost Brake","Saludo al globo":"Balloon salute","Susto al velero":"Sailboat scare","Espantapájaros":"Scarecrow","¿Has visto eso?":"Did you see that?","Encuentro cercano":"Close encounter","Depósito lleno · listo para despegar":"Tank full · ready for takeoff","Repostando y reparando…":"Refueling and repairing…","¡EXCESO DE VELOCIDAD! · Reduce potencia":"OVERSPEED! · Reduce power","Cobrado":"Banked","Toma y despegue":"Touch and go","Rozando el agua":"Skimming the water","Vuelo rasante":"Low pass","¡Por los pelos!":"Close call!","Tonel":"Barrel roll","Doble tonel":"Double roll","Triple tonel":"Triple roll","¡Sacacorchos!":"Corkscrew!","Rizo":"Loop","Vuelo invertido":"Inverted flight","Vuelo a cuchillo":"Knife edge","¡Bajo el puente!":"Under the bridge!","Entre las torres":"Between the towers","Pasada a la torre":"Tower flyby","Negativo, EC-ALT. ¡Deje de hacer eso!":"Negative, EC-ALT. Stop doing that!","EC-ALT, esto es una torre, no un pilón de carreras.":"EC-ALT, this is a tower, not a racing pylon.","¡EC-ALT! Se me ha caído el café.":"EC-ALT! I just spilled my coffee.","Saludo al farero":"Lighthouse salute","Globo {}/{}":"Balloon {}/{}","Aterrizaje de seda":"Silky landing","Buen aterrizaje":"Nice landing","Aterrizaje… aceptable":"Landing… acceptable","Aterrizaje campo a través":"Off-field landing","Aterrizaje de manual, EC-ALT. Bienvenido.":"Textbook landing, EC-ALT. Welcome.","EC-ALT en tierra. Bienvenido a Altis.":"EC-ALT on the ground. Welcome to Altis.","EC-ALT… en tierra, que no es poco.":"EC-ALT… on the ground. That counts for something.","Amerizaje":"Water landing","El suelo ha ganado. Otra vez.":"The ground wins. Again.","Aterrizaje… creativo.":"A… creative landing.","Eso no era la pista.":"That was not the runway.","Gravedad 1 · Piloto 0":"Gravity 1 · Pilot 0","El seguro no cubre esto.":"Insurance won't cover this.","Buen intento. El avión opina otra cosa.":"Nice try. The plane disagrees.","Has encontrado el suelo. Enhorabuena.":"You found the ground. Congratulations.","Altis no es un submarino.":"Altis is not a submarine.","Los peces te miran raro.":"The fish are giving you funny looks.","Buen chapuzón. Mala idea.":"Nice dive. Bad idea.","El lago: 1 · Tú: 0":"Lake 1 · You 0","Has pinchado el globo equivocado.":"You popped the wrong balloon.","Los del globo no están contentos.":"The balloon crew is not amused.","Las alas han dicho basta.":"The wings have had enough.","Demasiado rápido, hasta para ti.":"Too fast, even for you.","{} · desafío fallido":"{} · challenge failed","Puntos del vuelo: {}":"Flight score: {}"," · Combo perdido: {}":" · Combo lost: {}"," · ¡Nuevo récord!":" · New record!"," · Récord: {}":" · Best: {}","¡Tocado!":"Hit!","Sin medalla":"No medal","Bronce":"Bronze","Plata":"Silver","Oro":"Gold","Anillos del valle":"Valley rings","13 anillos del valle al faro":"13 rings from the valley to the lighthouse","Aterrizaje de precisión":"Precision landing","Toca en la zona de contacto y frena":"Touch down in the zone and brake","Caza de globos":"Balloon hunt","90 segundos sobre el aeródromo":"90 seconds over the airfield","Reparto en el lago":"Lake delivery","8 paquetes para 5 balsas":"8 parcels for 5 rafts","Vuelta al faro":"Lighthouse run","Despega, rodea el faro y aterriza":"Take off, round the lighthouse and land","Slalom del lago":"Lake slalom","A ras de agua y bajo el puente":"Skim the water and go under the bridge","Carrera a reacción":"Jet race","12 anillos a toda velocidad":"12 rings at full speed","{} globos":"{} balloons","Resultado":"Result","Fuera de pista":"Off the runway","Toca en las marcas blancas y frena con Espacio":"Touch down on the white marks and brake with Space","¡Diana!":"Bullseye!","Balsa {} · a {} m":"Raft {} · {} m off","Al agua":"In the water","¡YA!":"GO!","Medalla de {}":"{} medal","Sin medalla… todavía":"No medal… yet","Desafío fallido":"Challenge failed"," · ¡nueva marca!":" · new best!","¡Todo conseguido!":"All done!","Tu marca":"Your result","Mejor marca":"Best result","Siguiente medalla":"Next medal","Anillo fallado":"Ring missed","Tiempo de vuelo":"Flight time","Penalización":"Penalty","ninguna":"none","ninguno":"none","Suavidad y centrado":"Smoothness and centering","Distancia a la zona de contacto":"Distance to the touchdown zone","Fuera de la pista":"Off the runway","Globos":"Balloons","Tiempo":"Time","Balsa {}":"Raft {}","sin entrega":"no delivery","¡Faro rodeado!":"Lighthouse rounded!","Vuelve y aterriza en la pista":"Head back and land on the runway","Tiempo total":"Total time","Estado del avión":"Aircraft condition","con abolladuras":"dented","impecable":"spotless","Pasajero con ínfulas":"Passenger with attitude","Aprendiz de gaviota":"Apprentice seagull","Piloto de domingo":"Sunday pilot","Capitán del valle":"Valley captain","As de Altis":"Ace of Altis","Leyenda con alas":"Legend with wings","Logro desbloqueado":"Achievement unlocked","Has subido de rango":"You ranked up","Nuevo rango":"New rank","Bautismo del aire":"First flight","Despega desde la pista":"Take off from the runway","Suave como la seda":"Smooth as silk","Aterriza con 90 puntos o más":"Land with 90 points or more","Gira el mundo":"The world turns","Completa un tonel":"Complete a barrel roll","Rizando el rizo":"Looping the loop","Completa un rizo":"Complete a loop","Hilo en la aguja":"Threading the needle","Pasa por debajo del puente":"Fly under the bridge","Negativo, Altis":"Negative, Altis","Pasada rasante a la torre de control":"Buzz the control tower","Cazaglobos":"Balloon buster","Explota 10 globos del valle":"Pop 10 valley balloons","Sin aire":"Out of air","Explota los 30 globos del valle":"Pop all 30 valley balloons","En racha":"On a roll","Alcanza un combo ×5":"Reach a ×5 combo","Imparable":"Unstoppable","Alcanza un combo ×8":"Reach a ×8 combo","Veinticinco mil":"Twenty-five thousand","Suma 25.000 puntos en un solo vuelo":"Score 25,000 points in a single flight","Hidroavión improvisado":"Makeshift seaplane","Ameriza en el lago":"Land on the lake","Dispersa a las gaviotas":"Scatter the seagulls","El mundo al revés":"Upside down","Vuela invertido 10 segundos":"Fly inverted for 10 seconds","Cerca del sol":"Close to the sun","Sube a 3.500 metros":"Climb to 3,500 meters","Con prisa":"In a hurry","Supera los 850 km/h":"Exceed 850 km/h","Planeador":"Glider","Aterriza sin combustible":"Land with no fuel","Vuelo nocturno":"Night flight","Aterriza en la pista de noche":"Land on the runway at night","Expediente Altis":"The Altis files","Algo ronda el pueblo por la noche…":"Something prowls the village at night…","Piloto de pruebas":"Test pilot","Estréllate 10 veces":"Crash 10 times","Primer oro":"First gold","Gana una medalla de oro":"Win a gold medal","Leyenda de Altis":"Legend of Altis","Oro en todos los desafíos":"Gold in every challenge","Anillo <b>{}</b>/{}":"Ring <b>{}</b>/{}","FRENA":"BRAKE","Espacio para frenar":"Space to brake","Apunta a las marcas blancas":"Aim for the white marks","Globos <b>{}</b>/{}":"Balloons <b>{}</b>/{}","Paquetes <b>{}</b> · balsas {}/5 · <b>B</b> suelta":"Parcels <b>{}</b> · rafts {}/5 · <b>B</b> drops","Despega":"Take off","Rodea el faro":"Round the lighthouse","Vuelve y aterriza":"Head back and land","Frena hasta parar":"Brake to a stop","Oro conseguido":"Gold earned","· récord ":"· best ","Globos {}/{}":"Balloons {}/{}"," · tren ↑":" · gear ↑"," · humo":" · smoke"," · asistido":" · assisted","Pista 36 · Frena con Espacio al tocar tierra":"Runway 36 · Brake with Space on touchdown","Música activada":"Music on","Música desactivada":"Music off","Humo acrobático activado":"Aerobatic smoke on","Humo desactivado":"Smoke off","Empezar a volar":"Start flying","Volver":"Back","Continuar vuelo":"Resume flight","{} / {} medallas":"{} / {} medals","Viento: ":"Wind: ","calma":"calm","Hora: {}:00":"Time: {}:00","Asistencia: ":"Assist: ","sí":"yes","Música: ":"Music: ","Evita la pérdida y nivela las alas al soltar el mando":"Prevents stalls and levels the wings when you release the stick","Logros {}/{}":"Achievements {}/{}","Clima: ":"Weather: ","Estación: ":"Season: ","Voz de torre: ":"Tower voice: ","Vuela bajo, haz toneles o pasa bajo el puente para sumar puntos · Espacio: turbo":"Fly low, roll or go under the bridge to score · Space: boost","Torre Altis en frecuencia. Le recibo cinco sobre cinco.":"Altis Tower on frequency. Reading you five by five.","EC-ALT… el tren. En fin, ya llamamos a la grúa.":"EC-ALT… the gear. Never mind, we'll call the tow truck."," · vuelo libre":" · free flight","Cambiar cámara (C)":"Change camera (C)","Controles (H)":"Controls (H)","no se pudo cargar ":"could not load ","Error de carga: ":"Loading error: ","Despejado":"Clear","Lluvia":"Rain","Niebla":"Fog","Nieve":"Snow","Tormenta":"Storm","Verano":"Summer","Otoño":"Autumn","Invierno":"Winter","Primavera":"Spring","MOTOR %":"ENGINE %","PÉRDIDA":"STALL","TREN ↑":"GEAR ↑","TREN ↓":"GEAR ↓","TREN FIJO":"FIXED GEAR","TURBO":"BOOST","DEPÓSITO":"FUEL","DAÑOS":"DAMAGE","<b>TORRE ALTIS</b><span></span>":"<b>ALTIS TOWER</b><span></span>","viento {} metros por segundo":"wind {} meters per second","viento en calma":"wind calm","Eco Charlie Alfa":"Echo Charlie Alpha","EC-ALT, pista 36, autorizado a despegar, {}.":"EC-ALT, runway 36, cleared for takeoff, {}.","EC-ALT en el aire. Buen vuelo.":"EC-ALT airborne. Have a good flight.","EC-ALT, despegue a la hora. Disfrute del valle.":"EC-ALT, departure on time. Enjoy the valley.","Recibido, EC-ALT. El cielo es suyo.":"Roger, EC-ALT. The sky is yours.","EC-ALT, pista {} libre, autorizado a aterrizar":"EC-ALT, runway {} clear, cleared to land","EC-ALT, combustible bajo. Regrese a la pista.":"EC-ALT, low fuel. Return to the runway.","¡TREN ARRIBA! · pulsa X":"GEAR UP! · press X","Torre Altis: {}, pista en uso 36, {}. ":"Altis Tower: {}, runway 36 in use, {}. ","Sin novedad.":"Nothing to report.","Cuidado con los globos.":"Watch out for the balloons.","Las gaviotas andan revueltas.":"The seagulls are restless.","Flaps {}/2 · más sustentación, más freno":"Flaps {}/2 · more lift, more drag","Flaps recogidos":"Flaps up","La avioneta lleva el tren fijo":"The light plane has fixed gear","En tierra el tren se queda abajo":"On the ground the gear stays down","Tren arriba":"Gear up","Tren abajo y blocado":"Gear down and locked","Cruce con tráfico":"Traffic pass","EC-ALT, tráfico a la vista. Mantenga separación.":"EC-ALT, traffic in sight. Maintain separation.","<b>REPETICIÓN</b> pulsa cualquier tecla para volver":"<b>REPLAY</b> press any key to return","Vuela un poco más para tener algo que repetir":"Fly a little longer to have something to replay","Sube la potencia al máximo con Mayús":"Push the throttle to full with Shift","Acelera por la pista hasta 115 km/h":"Accelerate down the runway to 115 km/h","Tira suavemente del mando (↓) para despegar":"Pull back gently (↓) to take off","Sube hasta 850 metros de altitud":"Climb to 850 meters","Da media vuelta: vira hasta rumbo sur (180)":"Turn around: turn to heading south (180)","Mantén el vuelo nivelado 8 segundos":"Hold level flight for 8 seconds","Vuelve hacia la pista siguiendo la flecha":"Head back to the runway following the arrow","Baja la potencia, alíneate y aterriza en la pista":"Reduce power, line up and land on the runway","Frena con Espacio hasta parar":"Brake with Space to a stop","Escuela de vuelo · ":"Flight school · ","Lecciones":"Lessons","¡Bien!":"Nice!","Paso <b>{}</b>/{}<br>{}":"Step <b>{}</b>/{}<br>{}","Motor parado · planea a unos 145 km/h · los flaps (Z) frenan":"Engine out · glide at about 145 km/h · flaps (Z) slow you down","EC-ALT, recibido el mayday. Pista 18 libre para usted. Ánimo.":"EC-ALT, mayday received. Runway 18 is clear for you. Good luck.","Toma":"Touchdown","en la pista":"on the runway","fuera de la pista":"off the runway","Tiempo planeando":"Glide time","Sin motor · pista a <b>{}</b> km":"Engine out · runway <b>{}</b> km away","¡Fuego apagado!":"Fire out!","Agua va… al campo":"Water away… onto the field","Suelta agua con B sobre el fuego · recarga rozando el lago":"Drop water with B over the fire · refill by skimming the lake","Depósito vacío · roza el lago para recargar":"Tank empty · skim the lake to refill","Cargando agua…":"Scooping water…","Fuegos apagados":"Fires out","Fuegos <b>{}</b>/{} · agua {}{} · <b>B</b> suelta":"Fires <b>{}</b>/{} · water {}{} · <b>B</b> drops","Escuela de vuelo":"Flight school","Aprende a despegar, virar y aterrizar":"Learn to take off, turn and land","Emergencia: motor parado":"Emergency: engine out","Planea sin motor hasta la pista":"Glide to the runway with no engine","Bomberos del valle":"Valley firefighters","Apaga 4 fuegos con agua del lago":"Put out 4 fires with lake water","Alumno aplicado":"Star student","Completa la escuela de vuelo":"Complete flight school","Bombero del valle":"Valley firefighter","Apaga todos los fuegos":"Put out every fire","Capeando el temporal":"Riding out the storm","Aterriza en la pista en plena tormenta":"Land on the runway in a storm","Se me olvidó el tren":"Forgot the gear","Aterriza de panza y vive para contarlo":"Belly-land and live to tell the tale","Eso era otro avión.":"That was another plane.","El cielo es grande. No tanto, por lo visto.":"It's a big sky. Not big enough, apparently.","PUNTOS":"SCORE","Desafío":"Challenge","VELOCIDAD":"SPEED","ALTITUD":"ALTITUDE","POTENCIA":"THROTTLE","ÁNG. ATAQUE":"ANGLE OF ATTACK","COMBUSTIBLE":"FUEL","Vuelo libre":"Free flight","Controles":"Controls","Reintentar":"Retry","Ver repetición":"Watch replay","Menú":"Menu","Siguiente desafío":"Next challenge","Vuela, arriesga, aterriza.":"Fly, dare, land.","En el aire":"In the air","Desde la pista":"From the runway","Aproximación":"Approach","Desafíos":"Challenges","Avión":"Aircraft","Mundo":"World","Clima":"Weather","Estación":"Season","Viento":"Wind","Hora":"Time","Ajustes":"Settings","Asistencia":"Assist","Música":"Music","Voz de torre":"Tower voice","Logros":"Achievements","Repetición":"Replay","Idioma: Español":"Language: English","Controles de vuelo":"Flight controls","Para despegar, da plena potencia y tira suavemente del mando a 115 km/h. Si entras en pérdida, baja el morro para recuperar velocidad.":"To take off, go to full power and pull back gently at 115 km/h. If you stall, lower the nose to regain speed.","Los puntos de estilo se acumulan en un combo: vuela bajo, haz toneles y rizos, pasa bajo el puente… y sobrevive unos segundos para cobrarlos. Si te estrellas, el combo se pierde.":"Style points build up in a combo: fly low, roll and loop, go under the bridge… and survive a few seconds to bank them. If you crash, the combo is lost.","El caza y el jet recogen el tren con X: acuérdate de bajarlo antes de aterrizar. Los flaps (Z) dan sustentación y frenan en la aproximación.":"The fighter and the jet retract their gear with X: remember to lower it before landing. Flaps (Z) add lift and slow you down on approach.","También puedes volar con mando: palanca izquierda para pilotar, gatillos para la potencia.":"You can also fly with a gamepad: left stick to fly, triggers for throttle.","Preparando el vuelo…":"Preparing your flight…","Activar sonido (M)":"Turn sound on (M)","Reiniciar (R)":"Restart (R)","Reiniciar":"Restart","Pantalla completa (F)":"Fullscreen (F)","Pantalla completa":"Fullscreen","Mapa del valle y de la pista, norte arriba":"Map of the valley and the runway, north up","Turbo (Espacio en vuelo)":"Boost (Space in flight)","Acelera con + · A 115 km/h tira de la palanca hacia abajo":"Throttle up with + · At 115 km/h pull the stick down","Sube la potencia al máximo con +":"Push the throttle to full with +","Tira suavemente de la palanca hacia abajo para despegar":"Pull the stick down gently to take off","Frena con el botón Freno hasta parar":"Hold the Brake button to a stop","Pista 36 · Frena con el botón Freno al tocar tierra":"Runway 36 · Hold Brake on touchdown","Toca en las marcas blancas y frena con el botón Freno":"Touch down on the white marks and hold Brake","Botón Freno para frenar":"Hold Brake to stop","Vuela bajo, haz toneles o pasa bajo el puente para sumar puntos · botón Turbo en vuelo":"Fly low, roll or go under the bridge to score · Boost button in flight","¡TREN ARRIBA! · pulsa Tren":"GEAR UP! · tap Gear","Motor parado · planea a unos 145 km/h · los flaps frenan":"Engine out · glide at about 145 km/h · flaps slow you down","Pulsa Soltar sobre el fuego · recarga rozando el lago":"Tap Drop over the fire · refill by skimming the lake","<b>REPETICIÓN</b> toca la pantalla para volver":"<b>REPLAY</b> tap the screen to return","Tren":"Gear","En pantalla táctil: la palanca de la izquierda pilota, Q y E mueven el timón y − y + la potencia. El botón Turbo Freno acelera en vuelo y frena en tierra.":"On a touch screen: the left stick flies the plane, Q and E move the rudder, and − and + set the throttle. The Boost Brake button boosts in flight and brakes on the ground."};
+  var EN = {"Avioneta":"Light plane","Caza":"Fighter","Impacto leve · Daños parciales":"Light impact · Partial damage","Amerizaje correcto":"Clean water landing","Aterrizaje de panza · tren arriba":"Belly landing · gear up","Aterrizaje correcto · {} puntos":"Good landing · {} points","Aterrizaje correcto":"Good landing","Acelera con Mayús · A 115 km/h pulsa ↓":"Throttle up with Shift · At 115 km/h press ↓","Pérdida":"Stall","Sin pérdida":"No stall","Exterior":"Chase","Lejana":"Far","Cabina":"Cockpit","Libre":"Free","En pausa":"Paused","Impacto":"Impact","Sin motor":"Engine out","Daños":"Damage","En el agua":"On water","En tierra":"On ground","En vuelo":"In flight","PÉRDIDA · Baja el morro":"STALL · Lower the nose","Morro arriba / abajo":"Nose up / down","Alabeo izquierda / derecha":"Roll left / right","Timón izquierda / derecha":"Rudder left / right","Subir / bajar potencia":"Throttle up / down","Mayús":"Shift","Turbo en vuelo · frenos en tierra":"Boost in flight · brakes on ground","Espacio":"Space","Humo acrobático":"Aerobatic smoke","Soltar carga":"Drop cargo","Cambiar cámara · girarla":"Change camera · orbit it","Arrastrar":"Drag","Menú / controles":"Menu / controls","Reiniciar · pista · aproximación":"Restart · runway · approach","Viento / hora / avión":"Wind / time / aircraft","Clima · estación":"Weather · season","Flaps · tren de aterrizaje":"Flaps · landing gear","Radio de torre":"Tower radio","Repetición de la jugada":"Instant replay","Continuar (P)":"Resume (P)","Menú (P)":"Menu (P)","Pantalla completa no disponible":"Fullscreen not available","Viento {} m/s":"Wind {} m/s","Viento en calma":"Calm wind","Silenciar":"Mute","Activar sonido":"Turn sound on","Mando conectado · palanca izq. para pilotar, gatillos para la potencia":"Gamepad connected · left stick to fly, triggers for throttle","Humo":"Smoke","Soltar":"Drop","Vista":"View","Turbo Freno":"Boost Brake","Saludo al globo":"Balloon salute","Susto al velero":"Sailboat scare","Espantapájaros":"Scarecrow","¿Has visto eso?":"Did you see that?","Encuentro cercano":"Close encounter","Depósito lleno · listo para despegar":"Tank full · ready for takeoff","Repostando y reparando…":"Refueling and repairing…","¡EXCESO DE VELOCIDAD! · Reduce potencia":"OVERSPEED! · Reduce power","Cobrado":"Banked","Toma y despegue":"Touch and go","Rozando el agua":"Skimming the water","Vuelo rasante":"Low pass","¡Por los pelos!":"Close call!","Tonel":"Barrel roll","Doble tonel":"Double roll","Triple tonel":"Triple roll","¡Sacacorchos!":"Corkscrew!","Rizo":"Loop","Vuelo invertido":"Inverted flight","Vuelo a cuchillo":"Knife edge","¡Bajo el puente!":"Under the bridge!","Entre las torres":"Between the towers","Pasada a la torre":"Tower flyby","Negativo, EC-ALT. ¡Deje de hacer eso!":"Negative, EC-ALT. Stop doing that!","EC-ALT, esto es una torre, no un pilón de carreras.":"EC-ALT, this is a tower, not a racing pylon.","¡EC-ALT! Se me ha caído el café.":"EC-ALT! I just spilled my coffee.","Saludo al farero":"Lighthouse salute","Globo {}/{}":"Balloon {}/{}","Aterrizaje de seda":"Silky landing","Buen aterrizaje":"Nice landing","Aterrizaje… aceptable":"Landing… acceptable","Aterrizaje campo a través":"Off-field landing","Aterrizaje de manual, EC-ALT. Bienvenido.":"Textbook landing, EC-ALT. Welcome.","EC-ALT en tierra. Bienvenido a Altis.":"EC-ALT on the ground. Welcome to Altis.","EC-ALT… en tierra, que no es poco.":"EC-ALT… on the ground. That counts for something.","Amerizaje":"Water landing","El suelo ha ganado. Otra vez.":"The ground wins. Again.","Aterrizaje… creativo.":"A… creative landing.","Eso no era la pista.":"That was not the runway.","Gravedad 1 · Piloto 0":"Gravity 1 · Pilot 0","El seguro no cubre esto.":"Insurance won't cover this.","Buen intento. El avión opina otra cosa.":"Nice try. The plane disagrees.","Has encontrado el suelo. Enhorabuena.":"You found the ground. Congratulations.","Altis no es un submarino.":"Altis is not a submarine.","Los peces te miran raro.":"The fish are giving you funny looks.","Buen chapuzón. Mala idea.":"Nice dive. Bad idea.","El lago: 1 · Tú: 0":"Lake 1 · You 0","Has pinchado el globo equivocado.":"You popped the wrong balloon.","Los del globo no están contentos.":"The balloon crew is not amused.","Las alas han dicho basta.":"The wings have had enough.","Demasiado rápido, hasta para ti.":"Too fast, even for you.","{} · desafío fallido":"{} · challenge failed","Puntos del vuelo: {}":"Flight score: {}"," · Combo perdido: {}":" · Combo lost: {}"," · ¡Nuevo récord!":" · New record!"," · Récord: {}":" · Best: {}","¡Tocado!":"Hit!","Sin medalla":"No medal","Bronce":"Bronze","Plata":"Silver","Oro":"Gold","Anillos del valle":"Valley rings","13 anillos del valle al faro":"13 rings from the valley to the lighthouse","Aterrizaje de precisión":"Precision landing","Toca en la zona de contacto y frena":"Touch down in the zone and brake","Caza de globos":"Balloon hunt","90 segundos sobre el aeródromo":"90 seconds over the airfield","Reparto en el lago":"Lake delivery","8 paquetes para 5 balsas":"8 parcels for 5 rafts","Vuelta al faro":"Lighthouse run","Despega, rodea el faro y aterriza":"Take off, round the lighthouse and land","Slalom del lago":"Lake slalom","A ras de agua y bajo el puente":"Skim the water and go under the bridge","Carrera a reacción":"Jet race","12 anillos a toda velocidad":"12 rings at full speed","{} globos":"{} balloons","Resultado":"Result","Fuera de pista":"Off the runway","Toca en las marcas blancas y frena con Espacio":"Touch down on the white marks and brake with Space","¡Diana!":"Bullseye!","Balsa {} · a {} m":"Raft {} · {} m off","Al agua":"In the water","¡YA!":"GO!","Medalla de {}":"{} medal","Sin medalla… todavía":"No medal… yet","Desafío fallido":"Challenge failed"," · ¡nueva marca!":" · new best!","¡Todo conseguido!":"All done!","Tu marca":"Your result","Mejor marca":"Best result","Siguiente medalla":"Next medal","Anillo fallado":"Ring missed","Tiempo de vuelo":"Flight time","Penalización":"Penalty","ninguna":"none","ninguno":"none","Suavidad y centrado":"Smoothness and centering","Distancia a la zona de contacto":"Distance to the touchdown zone","Fuera de la pista":"Off the runway","Globos":"Balloons","Tiempo":"Time","Balsa {}":"Raft {}","sin entrega":"no delivery","¡Faro rodeado!":"Lighthouse rounded!","Vuelve y aterriza en la pista":"Head back and land on the runway","Tiempo total":"Total time","Estado del avión":"Aircraft condition","con abolladuras":"dented","impecable":"spotless","Pasajero con ínfulas":"Passenger with attitude","Aprendiz de gaviota":"Apprentice seagull","Piloto de domingo":"Sunday pilot","Capitán del valle":"Valley captain","As de Altis":"Ace of Altis","Leyenda con alas":"Legend with wings","Logro desbloqueado":"Achievement unlocked","Has subido de rango":"You ranked up","Nuevo rango":"New rank","Bautismo del aire":"First flight","Despega desde la pista":"Take off from the runway","Suave como la seda":"Smooth as silk","Aterriza con 90 puntos o más":"Land with 90 points or more","Gira el mundo":"The world turns","Completa un tonel":"Complete a barrel roll","Rizando el rizo":"Looping the loop","Completa un rizo":"Complete a loop","Hilo en la aguja":"Threading the needle","Pasa por debajo del puente":"Fly under the bridge","Negativo, Altis":"Negative, Altis","Pasada rasante a la torre de control":"Buzz the control tower","Cazaglobos":"Balloon buster","Explota 10 globos del valle":"Pop 10 valley balloons","Sin aire":"Out of air","Explota los 30 globos del valle":"Pop all 30 valley balloons","En racha":"On a roll","Alcanza un combo ×5":"Reach a ×5 combo","Imparable":"Unstoppable","Alcanza un combo ×8":"Reach a ×8 combo","Veinticinco mil":"Twenty-five thousand","Suma 25.000 puntos en un solo vuelo":"Score 25,000 points in a single flight","Hidroavión improvisado":"Makeshift seaplane","Ameriza en el lago":"Land on the lake","Dispersa a las gaviotas":"Scatter the seagulls","El mundo al revés":"Upside down","Vuela invertido 10 segundos":"Fly inverted for 10 seconds","Cerca del sol":"Close to the sun","Sube a 3.500 metros":"Climb to 3,500 meters","Con prisa":"In a hurry","Supera los 850 km/h":"Exceed 850 km/h","Planeador":"Glider","Aterriza sin combustible":"Land with no fuel","Vuelo nocturno":"Night flight","Aterriza en la pista de noche":"Land on the runway at night","Expediente Altis":"The Altis files","Algo ronda el pueblo por la noche…":"Something prowls the village at night…","Piloto de pruebas":"Test pilot","Estréllate 10 veces":"Crash 10 times","Primer oro":"First gold","Gana una medalla de oro":"Win a gold medal","Leyenda de Altis":"Legend of Altis","Oro en todos los desafíos":"Gold in every challenge","Anillo <b>{}</b>/{}":"Ring <b>{}</b>/{}","FRENA":"BRAKE","Espacio para frenar":"Space to brake","Apunta a las marcas blancas":"Aim for the white marks","Globos <b>{}</b>/{}":"Balloons <b>{}</b>/{}","Paquetes <b>{}</b> · balsas {}/5 · <b>B</b> suelta":"Parcels <b>{}</b> · rafts {}/5 · <b>B</b> drops","Despega":"Take off","Rodea el faro":"Round the lighthouse","Vuelve y aterriza":"Head back and land","Frena hasta parar":"Brake to a stop","Oro conseguido":"Gold earned","· récord ":"· best ","Globos {}/{}":"Balloons {}/{}"," · tren ↑":" · gear ↑"," · humo":" · smoke"," · asistido":" · assisted","Pista 36 · Frena con Espacio al tocar tierra":"Runway 36 · Brake with Space on touchdown","Música activada":"Music on","Música desactivada":"Music off","Humo acrobático activado":"Aerobatic smoke on","Humo desactivado":"Smoke off","Empezar a volar":"Start flying","Volver":"Back","Continuar vuelo":"Resume flight","{} / {} medallas":"{} / {} medals","Viento: ":"Wind: ","calma":"calm","Hora: {}:00":"Time: {}:00","Asistencia: ":"Assist: ","sí":"yes","Música: ":"Music: ","Evita la pérdida y nivela las alas al soltar el mando":"Prevents stalls and levels the wings when you release the stick","Logros {}/{}":"Achievements {}/{}","Clima: ":"Weather: ","Estación: ":"Season: ","Voz de torre: ":"Tower voice: ","Vuela bajo, haz toneles o pasa bajo el puente para sumar puntos · Espacio: turbo":"Fly low, roll or go under the bridge to score · Space: boost","Torre Altis en frecuencia. Le recibo cinco sobre cinco.":"Altis Tower on frequency. Reading you five by five.","EC-ALT… el tren. En fin, ya llamamos a la grúa.":"EC-ALT… the gear. Never mind, we'll call the tow truck."," · vuelo libre":" · free flight","Cambiar cámara (C)":"Change camera (C)","Controles (H)":"Controls (H)","no se pudo cargar ":"could not load ","Error de carga: ":"Loading error: ","Despejado":"Clear","Lluvia":"Rain","Niebla":"Fog","Nieve":"Snow","Tormenta":"Storm","Verano":"Summer","Otoño":"Autumn","Invierno":"Winter","Primavera":"Spring","MOTOR %":"ENGINE %","PÉRDIDA":"STALL","TREN ↑":"GEAR ↑","TREN ↓":"GEAR ↓","TREN FIJO":"FIXED GEAR","TURBO":"BOOST","DEPÓSITO":"FUEL","DAÑOS":"DAMAGE","<b>TORRE ALTIS</b><span></span>":"<b>ALTIS TOWER</b><span></span>","viento {} metros por segundo":"wind {} meters per second","viento en calma":"wind calm","Eco Charlie Alfa":"Echo Charlie Alpha","EC-ALT, pista 36, autorizado a despegar, {}.":"EC-ALT, runway 36, cleared for takeoff, {}.","EC-ALT en el aire. Buen vuelo.":"EC-ALT airborne. Have a good flight.","EC-ALT, despegue a la hora. Disfrute del valle.":"EC-ALT, departure on time. Enjoy the valley.","Recibido, EC-ALT. El cielo es suyo.":"Roger, EC-ALT. The sky is yours.","EC-ALT, pista {} libre, autorizado a aterrizar":"EC-ALT, runway {} clear, cleared to land","EC-ALT, combustible bajo. Regrese a la pista.":"EC-ALT, low fuel. Return to the runway.","¡TREN ARRIBA! · pulsa X":"GEAR UP! · press X","Torre Altis: {}, pista en uso 36, {}. ":"Altis Tower: {}, runway 36 in use, {}. ","Sin novedad.":"Nothing to report.","Cuidado con los globos.":"Watch out for the balloons.","Las gaviotas andan revueltas.":"The seagulls are restless.","Flaps {}/2 · más sustentación, más freno":"Flaps {}/2 · more lift, more drag","Flaps recogidos":"Flaps up","La avioneta lleva el tren fijo":"The light plane has fixed gear","En tierra el tren se queda abajo":"On the ground the gear stays down","Tren arriba":"Gear up","Tren abajo y blocado":"Gear down and locked","Cruce con tráfico":"Traffic pass","EC-ALT, tráfico a la vista. Mantenga separación.":"EC-ALT, traffic in sight. Maintain separation.","<b>REPETICIÓN</b> pulsa cualquier tecla para volver":"<b>REPLAY</b> press any key to return","Vuela un poco más para tener algo que repetir":"Fly a little longer to have something to replay","Sube la potencia al máximo con Mayús":"Push the throttle to full with Shift","Acelera por la pista hasta 115 km/h":"Accelerate down the runway to 115 km/h","Tira suavemente del mando (↓) para despegar":"Pull back gently (↓) to take off","Sube hasta 850 metros de altitud":"Climb to 850 meters","Da media vuelta: vira hasta rumbo sur (180)":"Turn around: turn to heading south (180)","Mantén el vuelo nivelado 8 segundos":"Hold level flight for 8 seconds","Vuelve hacia la pista siguiendo la flecha":"Head back to the runway following the arrow","Baja la potencia, alíneate y aterriza en la pista":"Reduce power, line up and land on the runway","Frena con Espacio hasta parar":"Brake with Space to a stop","Escuela de vuelo · ":"Flight school · ","Lecciones":"Lessons","¡Bien!":"Nice!","Paso <b>{}</b>/{}<br>{}":"Step <b>{}</b>/{}<br>{}","Motor parado · planea a unos 145 km/h · los flaps (Z) frenan":"Engine out · glide at about 145 km/h · flaps (Z) slow you down","EC-ALT, recibido el mayday. Pista 18 libre para usted. Ánimo.":"EC-ALT, mayday received. Runway 18 is clear for you. Good luck.","Toma":"Touchdown","en la pista":"on the runway","fuera de la pista":"off the runway","Tiempo planeando":"Glide time","Sin motor · pista a <b>{}</b> km":"Engine out · runway <b>{}</b> km away","¡Fuego apagado!":"Fire out!","Agua va… al campo":"Water away… onto the field","Suelta agua con B sobre el fuego · recarga rozando el lago":"Drop water with B over the fire · refill by skimming the lake","Depósito vacío · roza el lago para recargar":"Tank empty · skim the lake to refill","Cargando agua…":"Scooping water…","Fuegos apagados":"Fires out","Fuegos <b>{}</b>/{} · agua {}{} · <b>B</b> suelta":"Fires <b>{}</b>/{} · water {}{} · <b>B</b> drops","Escuela de vuelo":"Flight school","Aprende a despegar, virar y aterrizar":"Learn to take off, turn and land","Emergencia: motor parado":"Emergency: engine out","Planea sin motor hasta la pista":"Glide to the runway with no engine","Bomberos del valle":"Valley firefighters","Apaga 4 fuegos con agua del lago":"Put out 4 fires with lake water","Alumno aplicado":"Star student","Completa la escuela de vuelo":"Complete flight school","Bombero del valle":"Valley firefighter","Apaga todos los fuegos":"Put out every fire","Capeando el temporal":"Riding out the storm","Aterriza en la pista en plena tormenta":"Land on the runway in a storm","Se me olvidó el tren":"Forgot the gear","Aterriza de panza y vive para contarlo":"Belly-land and live to tell the tale","Eso era otro avión.":"That was another plane.","El cielo es grande. No tanto, por lo visto.":"It's a big sky. Not big enough, apparently.","PUNTOS":"SCORE","Desafío":"Challenge","VELOCIDAD":"SPEED","ALTITUD":"ALTITUDE","POTENCIA":"THROTTLE","ÁNG. ATAQUE":"ANGLE OF ATTACK","COMBUSTIBLE":"FUEL","Vuelo libre":"Free flight","Controles":"Controls","Reintentar":"Retry","Ver repetición":"Watch replay","Menú":"Menu","Siguiente desafío":"Next challenge","Vuela, arriesga, aterriza.":"Fly, dare, land.","En el aire":"In the air","Desde la pista":"From the runway","Aproximación":"Approach","Desafíos":"Challenges","Avión":"Aircraft","Mundo":"World","Clima":"Weather","Estación":"Season","Viento":"Wind","Hora":"Time","Ajustes":"Settings","Asistencia":"Assist","Música":"Music","Voz de torre":"Tower voice","Logros":"Achievements","Repetición":"Replay","Idioma: Español":"Language: English","Controles de vuelo":"Flight controls","Para despegar, da plena potencia y tira suavemente del mando a 115 km/h. Si entras en pérdida, baja el morro para recuperar velocidad.":"To take off, go to full power and pull back gently at 115 km/h. If you stall, lower the nose to regain speed.","Los puntos de estilo se acumulan en un combo: vuela bajo, haz toneles y rizos, pasa bajo el puente… y sobrevive unos segundos para cobrarlos. Si te estrellas, el combo se pierde.":"Style points build up in a combo: fly low, roll and loop, go under the bridge… and survive a few seconds to bank them. If you crash, the combo is lost.","El caza y el jet recogen el tren con X: acuérdate de bajarlo antes de aterrizar. Los flaps (Z) dan sustentación y frenan en la aproximación.":"The fighter and the jet retract their gear with X: remember to lower it before landing. Flaps (Z) add lift and slow you down on approach.","También puedes volar con mando: palanca izquierda para pilotar, gatillos para la potencia.":"You can also fly with a gamepad: left stick to fly, triggers for throttle.","Preparando el vuelo…":"Preparing your flight…","Activar sonido (M)":"Turn sound on (M)","Reiniciar (R)":"Restart (R)","Reiniciar":"Restart","Pantalla completa (F)":"Fullscreen (F)","Pantalla completa":"Fullscreen","Mapa del valle y de la pista, norte arriba":"Map of the valley and the runway, north up","Turbo (Espacio en vuelo)":"Boost (Space in flight)","Acelera con + · A 115 km/h tira de la palanca hacia abajo":"Throttle up with + · At 115 km/h pull the stick down","Sube la potencia al máximo con +":"Push the throttle to full with +","Tira suavemente de la palanca hacia abajo para despegar":"Pull the stick down gently to take off","Frena con el botón Freno hasta parar":"Hold the Brake button to a stop","Pista 36 · Frena con el botón Freno al tocar tierra":"Runway 36 · Hold Brake on touchdown","Toca en las marcas blancas y frena con el botón Freno":"Touch down on the white marks and hold Brake","Botón Freno para frenar":"Hold Brake to stop","Vuela bajo, haz toneles o pasa bajo el puente para sumar puntos · botón Turbo en vuelo":"Fly low, roll or go under the bridge to score · Boost button in flight","¡TREN ARRIBA! · pulsa Tren":"GEAR UP! · tap Gear","Motor parado · planea a unos 145 km/h · los flaps frenan":"Engine out · glide at about 145 km/h · flaps slow you down","Pulsa Soltar sobre el fuego · recarga rozando el lago":"Tap Drop over the fire · refill by skimming the lake","<b>REPETICIÓN</b> toca la pantalla para volver":"<b>REPLAY</b> tap the screen to return","Tren":"Gear","En pantalla táctil: la palanca de la izquierda pilota, Q y E mueven el timón y − y + la potencia. El botón Turbo Freno acelera en vuelo y frena en tierra.":"On a touch screen: the left stick flies the plane, Q and E move the rudder, and − and + set the throttle. The Boost Brake button boosts in flight and brakes on the ground.","Valle a contracorriente":"Valley upstream","Los anillos del valle, del faro a casa":"The valley rings, from the lighthouse back home","Aterrizaje nocturno":"Night landing","Solo las luces de la pista":"Nothing but the runway lights","Slalom bajo la lluvia":"Slalom in the rain","El slalom del lago, con mal tiempo":"The lake slalom, in bad weather","Emergencia en la nieve":"Emergency in the snow","Motor parado, invierno y nevada":"Engine out, winter and snowfall","Carrera a reacción, de vuelta":"Jet race, reversed","Los 12 anillos en sentido contrario":"All 12 rings the other way round"," · con lluvia":" · in the rain"," · al atardecer":" · at sunset"," · al amanecer":" · at sunrise"," · con viento":" · in the wind"," · en otoño":" · in autumn"," · en invierno":" · in winter","Completa «{}»":"Complete “{}”","Bronce o más en «{}»":"Bronze or better in “{}”","Plata o más en «{}»":"Silver or better in “{}”","Misión del día cumplida":"Daily mission done","Las tres misiones del día":"All three daily missions","Día completo":"Day complete","hecha":"done","{} / 3 · cambian cada día":"{} / 3 · new ones every day","Vuelo libre · desde la pista":"Free flight · from the runway","Vuelo libre · aproximación":"Free flight · approach","Modo instructor":"Instructor mode","Accidente":"Crash","Aterrizaje en pista":"Runway landing","Aterrizaje fuera de pista":"Off-runway landing","Lección terminada · nota {}":"Lesson complete · grade {}","Sin aterrizar":"No landing","{} vuelos":"{} flights","Aterrizajes":"Landings","Accidentes":"Crashes","Todavía no hay vuelos apuntados. Sal a volar y vuelve.":"No flights logged yet. Go fly and come back.","Misión de carrera desbloqueada":"Career mission unlocked","Rango necesario: {}":"Rank required: {}","Misiones del día":"Daily missions","Carrera":"Career","Piloto":"Pilot","Cuaderno de vuelo":"Flight logbook"};
   var T = (s, ...v) => {
     const tpl = typeof s !== "string", k = tpl ? s.join("{}") : s, o = LANG === "en" ? EN[k] : void 0;
     if (!tpl) return o === void 0 ? s : o;
@@ -6144,7 +6174,7 @@ void main(){
   function KQ(Q = "") {
     (GD.clear(),
       (vB = !!Q),
-      ["pausePanel", "help", "achPanel", "results"].forEach((A) => (yA(A).hidden = Q !== A)),
+      ["pausePanel", "help", "achPanel", "results", "logPanel", "hangarPanel"].forEach((A) => (yA(A).hidden = Q !== A)),
       yA("pauseIcon").setAttribute("d", vB ? "M8 5l10 7-10 7z" : "M8 6v12m8-12v12"),
       (yA("pause").title = vB ? T("Continuar (P)") : T("Menú (P)")),
       yA("pause").setAttribute("aria-label", yA("pause").title),
@@ -7194,6 +7224,7 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       }
       const t0 = sp[6].p.clone().sub(sp[0].p);
       d.start = { p: sp[0].p, h: Math.atan2(t0.x, -t0.z) };
+      d.start.p.y = Math.max(d.start.p.y, fg(d.start.p.x, d.start.p.z) + 90);
       d.len = s;
       return (d.rings = rings);
     }
@@ -7210,6 +7241,7 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
         const m = CH.grp.children[0];
         (CH.grp.remove(m), m.traverse && m.traverse((o) => o.material && o.material.dispose()));
       }
+      (envRestore(), (CH.daily = null));
       ((CH.cur = null), (CH.state = ""), (CH.marks = []), (CH.target = null), (CH.rings = []), (CH.onLand = CH.onParcel = CH.onBump = null), (CH.tok = (CH.tok || 0) + 1));
       for (const b of HUNT) b.got = !0;
       ((el("chal").hidden = !0), (el("scoreBox").hidden = !1), (el("count").hidden = !0));
@@ -7219,10 +7251,11 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       ((c.textContent = t), (c.hidden = !1), c.classList.remove("tick"), void c.offsetWidth, c.classList.add("tick"));
     }
     let raftTex;
-    function startChallenge(id) {
+    function startChallenge(id, o) {
       const d = DEFS.find((x) => x.id === id);
-      if (!d) return;
-      (clearChallenge(), (CH.cur = d), (CH.lastId = id), (CH.t = 0), (CH.pen = 0), (CH.idx = 0), (CH.data = {}));
+      if (!d || locked(d)) return;
+      o = o || CH.lastOpt || {};
+      (clearChallenge(), envApply(o.env || d.env), (CH.daily = o.daily), (CH.lastOpt = o), (CH.cur = d), (CH.lastId = id), (CH.t = 0), (CH.pen = 0), (CH.idx = 0), (CH.data = {}));
       pg !== d.plane && (Za(d.plane), Ct());
       KQ();
       ((el("chal").hidden = !1), (el("scoreBox").hidden = !0), setText("chalName", d.name.toUpperCase()));
@@ -7321,7 +7354,8 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       CH.state = "done";
       const m = medalOf(d, value), old = save.best[d.id], oldM = save.medals[d.id] || 0, better = value > 0 && (old == null || (d.lower ? value < old : value > old));
       (better && (save.best[d.id] = value), better && d.kind === "rings" && (save.ghost[d.id] = rec.slice()), m > oldM && ((save.medals[d.id] = m), addXP([0, 200, 450, 900][m] - [0, 200, 450, 900][oldM])), dirty());
-      (m === 3 && ach("oro"), DEFS.every((x) => save.medals[x.id] === 3) && ach("todo"));
+      (m === 3 && ach("oro"), DEFS.every((x) => x.rank || save.medals[x.id] === 3) && ach("todo"));
+      (value > 0 && addXP(30 + 20 * m), dailyCheck(d, value, m));
       (MET.log("challenge_end", { id: d.id, result: value > 0 ? "ok" : "fail", medal: m }), flightEnd("desafio", { medal: m, value }));
       const md = el("resMedal");
       ((md.textContent = MEDAL[m][0]), md.style.setProperty("--mc", MEDAL[m][1]), md.classList.remove("new"), void md.offsetWidth, m && md.classList.add("new"));
@@ -7329,8 +7363,7 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       const next = m < 3 ? `${MEDAL[m + 1][2]}: ${fmtV(d, d.medals[m])}` : T("¡Todo conseguido!");
       rows = rows.concat([[T("Tu marca"), value > 0 ? fmtV(d, value) : "—", 1], [T("Mejor marca"), save.best[d.id] != null ? fmtV(d, save.best[d.id]) : "—"], [T("Siguiente medalla"), next]]);
       el("resRows").innerHTML = rows.map(([a, b, hl]) => `<div class="${hl ? "t" : ""}"><span>${a}</span><b>${b}</b></div>`).join("");
-      const i = DEFS.indexOf(d);
-      ((el("resNext").hidden = i >= DEFS.length - 1), m ? sfx.fanfare(m) : sfx.lose());
+      ((el("resNext").hidden = !nextDef(d)), m ? sfx.fanfare(m) : sfx.lose());
       const tok = CH.tok;
       setTimeout(() => {
         CH.tok === tok && (clearChallenge(), (CH.lastId = d.id), KQ("results"));
@@ -7435,6 +7468,7 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       save.xp += Math.round(n);
       const b = rankOf(save.xp);
       (b > a && (toast("\u{1F396}\uFE0F", RANKS[b][1], T("Has subido de rango"), T("Nuevo rango")), sfx.fanfare(2)), dirty());
+      if (b > a) for (const d of DEFS) d.rank > a && d.rank <= b && toast("\u{1F513}", d.name, d.desc, T("Misión de carrera desbloqueada"));
     }
     const ACH = [
       ["bautismo", "\u{1F6EB}", T("Bautismo del aire"), T("Despega desde la pista")],
@@ -7517,7 +7551,7 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
     // ───────────────────────── Menú ─────────────────────────
     let first = !0;
     function free(mode) {
-      (clearChallenge(), (CH.lastId = ""));
+      (clearChallenge(), (CH.lastId = ""), (CH.lastOpt = null));
       mode === "approach" ? (KQ(), (flHint = "aproximacion"), QM(), (YC = 0), (aD = !1), (teleported = !0), Cg(K(T("Pista 36 · Frena con Espacio al tocar tierra"), T("Pista 36 · Frena con el botón Freno al tocar tierra")), 5)) : gt(mode === "runway");
     }
     function setPlane(i) {
@@ -7542,7 +7576,7 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       Digit3: () => setPlane(2),
       KeyP: () => KQ(vB ? "" : "pausePanel"),
       KeyH: UE,
-      Escape: () => (!el("help").hidden ? UE() : !el("achPanel").hidden ? KQ("pausePanel") : KQ(vB ? "" : "pausePanel")),
+      Escape: () => (!el("help").hidden ? UE() : ["achPanel", "logPanel", "hangarPanel"].some((p) => !el(p).hidden) ? KQ("pausePanel") : KQ(vB ? "" : "pausePanel")),
       KeyV: () => {
         vB || plane.crashed || ((smokeOn = !smokeOn), Cg(smokeOn ? T("Humo acrobático activado") : T("Humo desactivado"), 1.5));
       },
@@ -7559,10 +7593,13 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
         const b = el("ch_" + d.id), m = save.medals[d.id] || 0, best = save.best[d.id];
         got += m;
         (b.querySelector(".cm").style.setProperty("--mc", m ? MEDAL[m][1] : ""), (b.querySelector(".cm").textContent = m ? MEDAL[m][0] : ""));
-        b.querySelector("small").textContent = `${Yg[d.plane].name} · ${best != null ? fmtV(d, best) : d.desc}`;
+        const lk = locked(d);
+        ((b.disabled = lk), b.classList.toggle("locked", lk), lk && (b.querySelector(".cm").textContent = "\u{1F512}"));
+        b.querySelector("small").textContent = lk ? T`Rango necesario: ${RANKS[d.rank][1]}` : `${Yg[d.plane].name} · ${best != null ? fmtV(d, best) : d.desc}`;
         b.title = d.desc;
       });
       setText("medalCount", T`${got} / ${DEFS.length * 3} medallas`);
+      (dailyRefresh(), setText("careerInfo", RANKS[rankOf(save.xp)][1]));
       [...el("shipRow").children].forEach((b, i) => b.classList.toggle("sel", i === pg));
       (setText("breeze", T("Viento: ") + (nD ? `${nD * 6} m/s` : T("calma"))), setText("clock", T`Hora: ${String(Math.floor(nC)).padStart(2, "0")}:00`));
       (setText("assistBtn", T("Asistencia: ") + (save.assist ? T("sí") : "no")), setText("musicBtn", T("Música: ") + (save.music ? T("sí") : "no")));
@@ -7572,6 +7609,7 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
     }
     function panel(id) {
       id === "pausePanel" && menuRefresh();
+      id === "logPanel" && logPanel();
       if (id === "achPanel") {
         (setText("achCount", `${Object.keys(save.ach).length} / ${ACH.length}`));
         el("achList").innerHTML = ACH.map(([k, ic, t, s]) => `<div class="ach${save.ach[k] ? " got" : ""}"><i>${ic}</i><div><b>${t}</b><span>${s}</span></div></div>`).join("");
@@ -7579,12 +7617,12 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       if (!id && first) (setTimeout(() => FL || flightBegin(plane.ground), 0), (first = !1), CH.cur || plane.ground || Cg(K(T("Vuela bajo, haz toneles o pasa bajo el puente para sumar puntos · Espacio: turbo"), T("Vuela bajo, haz toneles o pasa bajo el puente para sumar puntos · botón Turbo en vuelo")), 8));
     }
     function boot() {
-      const list = el("chalList");
+      dailyBoot();
       DEFS.forEach((d) => {
-        const b = document.createElement("button");
+        const b = document.createElement("button"), list = el(d.rank ? "careerList" : "chalList");
         ((b.id = "ch_" + d.id), (b.innerHTML = `<i class="cm"></i><span class="ct"><span>${d.name}</span><small></small></span>`));
         b.onclick = () => {
-          (gesture(), sfx.click(), startChallenge(d.id), b.blur());
+          (gesture(), sfx.click(), startChallenge(d.id, {}), b.blur());
         };
         list.append(b);
       });
@@ -7614,7 +7652,9 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
         fullscreen: oM,
         camera: tM,
         resRetry: () => startChallenge(CH.lastId),
-        resNext: () => startChallenge(DEFS[DEFS.findIndex((x) => x.id === CH.lastId) + 1].id),
+        resNext: () => startChallenge(nextDef(baseDef(CH.lastId)).id, {}),
+        logBtn: () => KQ("logPanel"),
+        closeLog: () => KQ("pausePanel"),
         resMenu: () => KQ("pausePanel"),
         weatherBtn: keys.KeyK,
         seasonBtn: keys.KeyU,
@@ -8122,7 +8162,6 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       ((FL.done = !0), (FL.result = result), (FL.dur = now - FL.t0));
       logFlight(FL, extra);
     }
-    function logFlight() {}
     function flightFrame(dt) {
       if (!FL || FL.done || dt <= 0) return;
       !FL.off && !plane.ground && aglNow > 3 && ((FL.off = !0), MET.flew());
@@ -8130,6 +8169,139 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
     addEventListener("pagehide", () => {
       (flightEnd(FL && FL.landed ? "aterrizaje" : "interrumpido"), persist());
     });
+    // ───────────────────────── Carrera: misiones que se desbloquean con el rango ─────────────────────────
+    // Usan los mismos tipos de desafío que ya existen (anillos, aterrizaje, planeo) con otro
+    // recorrido u otras condiciones (`env`). `rank` es el rango mínimo (índice de RANKS).
+    const baseDef = (id) => DEFS.find((d) => d.id === id);
+    const variant = (id, o) => Object.assign({}, baseDef(id), { rings: void 0, start: void 0 }, o);
+    DEFS.push(
+      variant("valle", { id: "c_valle", rank: 1, name: T("Valle a contracorriente"), desc: T("Los anillos del valle, del faro a casa"), medals: [156, 127, 114], path: baseDef("valle").path.slice().reverse() }),
+      variant("aterrizaje", { id: "c_noche", rank: 2, name: T("Aterrizaje nocturno"), desc: T("Solo las luces de la pista"), medals: [55, 72, 86], env: { hour: 23 } }),
+      variant("slalom", { id: "c_slalom", rank: 3, name: T("Slalom bajo la lluvia"), desc: T("El slalom del lago, con mal tiempo"), medals: [96, 77, 66], env: { weather: 1 } }),
+      variant("emergencia", { id: "c_nieve", rank: 4, name: T("Emergencia en la nieve"), desc: T("Motor parado, invierno y nevada"), env: { weather: 3, season: 2 } }),
+      variant("jet", { id: "c_jet", rank: 5, name: T("Carrera a reacción, de vuelta"), desc: T("Los 12 anillos en sentido contrario"), medals: [104, 84, 73], path: baseDef("jet").path.slice().reverse() }),
+    );
+    const locked = (d) => !!d.rank && rankOf(save.xp) < d.rank;
+
+    // Condiciones de una misión (clima, estación, hora, viento): se ponen al empezar y se
+    // devuelven a como estaban al terminar. `save.envPrev` las recupera si se cierra a medias.
+    let envPrev = null;
+    function envSet(e) {
+      (e.weather != null && (save.weather = e.weather), e.season != null && (save.season = e.season), e.hour != null && ((nC = e.hour), nt()));
+      e.wind != null && ((nD = e.wind), AM.set(nD * 6, 0, nD * 2));
+    }
+    function envApply(e) {
+      envRestore();
+      if (!e) return;
+      ((envPrev = { weather: save.weather, season: save.season, hour: nC, wind: nD }), (save.envPrev = envPrev), envSet(e), dirty());
+    }
+    function envRestore() {
+      envPrev && (envSet(envPrev), (envPrev = null), delete save.envPrev, dirty());
+    }
+    save.envPrev && ((save.weather = save.envPrev.weather), (save.season = save.envPrev.season), delete save.envPrev);
+
+    // ───────────────────────── Misiones del día ─────────────────────────
+    // Tres al día, distintas según la fecha local, hechas con desafíos que ya existen.
+    const DAILY_XP = 250, DAILY_BONUS = 300;
+    const ENVS = [null, null, null, { weather: 1 }, { hour: 19 }, { hour: 7 }, { wind: 1 }, { season: 1 }, { season: 2 }];
+    const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    function dailyFor(key) {
+      let h = 2166136261;
+      for (const c of key) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+      const r = () => {
+        h = (h + 0x6d2b79f5) | 0;
+        let t = Math.imul(h ^ (h >>> 15), 1 | h);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+      const pool = DEFS.filter((d) => !d.rank).map((d) => d.id), goals = [0, 1, 2], out = [];
+      for (let i = 0; i < 3; i++) out.push({ id: pool.splice(Math.floor(r() * pool.length), 1)[0], goal: goals.splice(Math.floor(r() * goals.length), 1)[0], env: ENVS[Math.floor(r() * ENVS.length)] });
+      return out;
+    }
+    function daily() {
+      const key = dayKey();
+      (save.daily && save.daily.date === key) || ((save.daily = { date: key, done: [0, 0, 0] }), dirty());
+      return dailyFor(key);
+    }
+    const envName = (e) => (!e ? "" : e.weather === 1 ? T(" · con lluvia") : e.hour === 19 ? T(" · al atardecer") : e.hour === 7 ? T(" · al amanecer") : e.wind ? T(" · con viento") : e.season === 1 ? T(" · en otoño") : e.season === 2 ? T(" · en invierno") : "");
+    const dailyTitle = (m) => {
+      const n = baseDef(m.id).name;
+      return (m.goal === 0 ? T`Completa «${n}»` : m.goal === 1 ? T`Bronce o más en «${n}»` : T`Plata o más en «${n}»`) + envName(m.env);
+    };
+    function dailyCheck(d, value, medal) {
+      if (CH.daily == null) return;
+      const list = daily(), i = CH.daily, m = list[i];
+      if (!m || m.id !== d.id || save.daily.done[i] || !(value > 0) || medal < m.goal) return;
+      ((save.daily.done[i] = 1), addXP(DAILY_XP), toast("\u{1F4C5}", dailyTitle(m), `+${DAILY_XP} XP`, T("Misión del día cumplida")));
+      save.daily.done.every(Boolean) && (addXP(DAILY_BONUS), toast("\u{1F31F}", T("Las tres misiones del día"), `+${DAILY_BONUS} XP`, T("Día completo")));
+      dirty();
+    }
+    function dailyRefresh() {
+      const list = daily();
+      list.forEach((m, i) => {
+        const b = el("day_" + i), done = !!save.daily.done[i];
+        (b.classList.toggle("done", done), (b.querySelector(".cm").textContent = done ? "✓" : ""));
+        ((b.querySelector(".ct span").textContent = dailyTitle(m)), (b.querySelector("small").textContent = `${Yg[baseDef(m.id).plane].name} · ` + (done ? T("hecha") : `+${DAILY_XP} XP`)));
+      });
+      setText("dailyCount", T`${save.daily.done.filter(Boolean).length} / 3 · cambian cada día`);
+    }
+    function dailyBoot() {
+      for (let i = 0; i < 3; i++) {
+        const b = document.createElement("button");
+        ((b.id = "day_" + i), (b.innerHTML = '<i class="cm"></i><span class="ct"><span></span><small></small></span>'));
+        b.onclick = () => {
+          const m = daily()[i];
+          (gesture(), sfx.click(), startChallenge(m.id, { env: m.env, daily: i }), b.blur());
+        };
+        el("dailyList").append(b);
+      }
+    }
+
+    // ───────────────────────── Cuaderno de vuelo ─────────────────────────
+    // Cada vuelo guarda fecha, avión, duración, modo o desafío y resultado (últimos 100).
+    save.log || (save.log = []);
+    save.stats || (save.stats = { flights: 0, time: 0, landings: 0, crashes: 0 });
+    function logFlight(f, extra) {
+      if (f.dur < 4 && f.result === "interrumpido") return;
+      const e = { t: f.at, p: f.plane, d: Math.round(f.dur), m: f.mode, r: f.result };
+      extra && ((e.md = extra.medal), (e.v = Math.round(extra.value * 10) / 10));
+      (save.log.push(e), save.log.length > 100 && save.log.splice(0, save.log.length - 100));
+      const s = save.stats;
+      (s.flights++, (s.time += e.d), (f.landed || (f.result === "desafio" && extra && extra.value > 0 && plane.ground)) && s.landings++, f.result === "accidente" && s.crashes++, dirty());
+    }
+    const fmtD = (s) => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, "0")}`;
+    const fmtH = (s) => (s >= 3600 ? `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min` : `${Math.floor(s / 60)} min`);
+    function logMode(m) {
+      const d = baseDef(m);
+      return d ? d.name : m === "pista" ? T("Vuelo libre · desde la pista") : m === "aproximacion" ? T("Vuelo libre · aproximación") : m === "instructor" ? T("Modo instructor") : T("Vuelo libre");
+    }
+    function logResult(e) {
+      if (e.r === "accidente") return [T("Accidente"), "bad"];
+      if (e.r === "aterrizaje") return [T("Aterrizaje en pista"), "good"];
+      if (e.r === "campo") return [T("Aterrizaje fuera de pista"), ""];
+      if (e.r === "desafio") {
+        const d = baseDef(e.m);
+        return !(e.v > 0) ? [T("Desafío fallido"), "bad"] : [(e.md ? MEDAL[e.md][2] : T("Sin medalla")) + (d ? " · " + fmtV(d, e.v) : ""), e.md ? "good" : ""];
+      }
+      if (e.r === "leccion") return [T`Lección terminada · nota ${e.v}`, "good"];
+      return [T("Sin aterrizar"), ""];
+    }
+    function logPanel() {
+      const s = save.stats, esc = (x) => String(x).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+      setText("logCount", T`${s.flights} vuelos`);
+      el("logTotals").innerHTML = [[fmtH(s.time), T("Tiempo de vuelo")], [s.landings, T("Aterrizajes")], [s.crashes, T("Accidentes")]].map(([a, b]) => `<div><b>${esc(a)}</b><span>${b}</span></div>`).join("");
+      el("logList").innerHTML = save.log.length
+        ? save.log
+            .slice()
+            .reverse()
+            .map((e) => {
+              const [r, cls] = logResult(e), dt = new Date(e.t);
+              return `<div class="lg"><span class="ld">${dt.toLocaleDateString(LOC, { day: "numeric", month: "short" })} ${dt.toLocaleTimeString(LOC, { hour: "2-digit", minute: "2-digit" })}</span><span class="lm"><b>${esc(logMode(e.m))}</b><small>${esc(Yg[e.p] ? Yg[e.p].name : "")} · ${fmtD(e.d)}</small></span><span class="lr ${cls}">${esc(r)}</span></div>`;
+            })
+            .join("")
+        : `<p>${T("Todavía no hay vuelos apuntados. Sal a volar y vuelve.")}</p>`;
+    }
+    const nextDef = (d) => DEFS.slice(DEFS.indexOf(d) + 1).find((x) => !locked(x));
 
     function frame(dt, real) {
       now += dt;
@@ -8171,7 +8343,7 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       staticBoxes,
       world,
       boot,
-      dev: { finish, flight: () => FL, traffic, RB, RP, PXK, setWeather, setSeason, startReplay, radio, S, CH, DEFS, save, touch, au, BAL, HUNT, BR, LH, hotAir: () => hotAir, boats: () => boats, birds: () => birds, ufo: () => ufo, startChallenge, free, course, spawnAir, state: () => ({ boost, boostOn, now, trauma, smokeOn, speedNow, aglNow }), setBoost: (v) => (boost = v) },
+      dev: { finish, flight: () => FL, dailyFor, daily, addXP, rankOf, locked, traffic, RB, RP, PXK, setWeather, setSeason, startReplay, radio, S, CH, DEFS, save, touch, au, BAL, HUNT, BR, LH, hotAir: () => hotAir, boats: () => boats, birds: () => birds, ufo: () => ufo, startChallenge, free, course, spawnAir, state: () => ({ boost, boostOn, now, trauma, smokeOn, speedNow, aglNow }), setBoost: (v) => (boost = v) },
     };
   })();
 
