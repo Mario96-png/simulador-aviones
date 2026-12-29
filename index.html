@@ -153,7 +153,7 @@ h3 small{color:var(--amber);letter-spacing:.5px;margin-left:6px}
 #impact{width:min(400px,92vw)}
 #impact p{margin:0 0 14px;color:#c6d6e5;line-height:1.5}
 #impact button{width:100%;margin-top:6px}
-#results,#achPanel,#logPanel,#hangarPanel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,92vw);padding:22px 24px;border-radius:22px;text-align:center;max-height:91dvh;overflow:auto;--glass:#0b192bf2}
+#results,#achPanel,#logPanel,#hangarPanel,#welcome{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,92vw);padding:22px 24px;border-radius:22px;text-align:center;max-height:91dvh;overflow:auto;--glass:#0b192bf2}
 #results h2,#achPanel h2,#logPanel h2,#hangarPanel h2{margin:0 0 4px;font-size:24px}
 #results p{margin:0 0 12px;color:#c6d6e5}
 #results button{width:100%;margin-top:6px;height:40px}
@@ -177,8 +177,8 @@ h3 small{color:var(--amber);letter-spacing:.5px;margin-left:6px}
 #xpText{color:#9fb3c6;font-size:10px;letter-spacing:.4px}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .row2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-#chalList,#careerList,#dailyList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#dailyList{grid-template-columns:1fr}
-#chalList button,#careerList button,#dailyList button,#lessonRow button{height:48px!important;width:100%;justify-content:flex-start;text-align:left;gap:10px!important;min-width:0;overflow:hidden}
+#chalList,#careerList,#dailyList,#shortList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#dailyList{grid-template-columns:1fr}
+#chalList button,#careerList button,#dailyList button,#shortList button,#lessonRow button{height:48px!important;width:100%;justify-content:flex-start;text-align:left;gap:10px!important;min-width:0;overflow:hidden}
 #chalList button:last-child:nth-child(odd),#careerList button:last-child:nth-child(odd){grid-column:span 2}
 .cm{flex:none;width:26px;height:26px;border-radius:50%;background:var(--mc,#ffffff1c);border:1px solid #fff3;box-shadow:inset 0 -3px 0 #0003;display:grid;place-content:center;font:italic 900 13px Barlow;color:#142230}
 .ct{display:flex;flex-direction:column;min-width:0;white-space:nowrap}.ct>span{overflow:hidden;text-overflow:ellipsis}.ct small{font-weight:600;color:#9fb3c6;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -206,7 +206,7 @@ body.photo #radio,body.photo header,body.photo footer,body.photo #compass,body.p
  #pausePanel{padding:14px}#pausePanel button{font-size:12px}#pausePanel kbd{display:none}
 }
 @media(max-width:580px){
- #side{top:104px}.row3,.row2{grid-template-columns:repeat(2,minmax(0,1fr))}#chalList,#careerList,#dailyList{grid-template-columns:1fr}
+ #side{top:104px}.row3,.row2{grid-template-columns:repeat(2,minmax(0,1fr))}#chalList,#careerList,#dailyList,#shortList{grid-template-columns:1fr}
  #chalList button:last-child:nth-child(odd),#careerList button:last-child:nth-child(odd){grid-column:auto}
 }
 .touch #touch{align-items:flex-end}.touch #touch div.pad{display:grid;grid-template-columns:repeat(3,46px);gap:4px;align-content:end}.touch #touch div.left{display:flex;flex-direction:column;gap:6px;align-items:center}.touch #touch div.yaw{display:flex;gap:40px}.touch #touch button{touch-action:none;padding:0;height:44px;min-width:46px;font-size:17px;background:#102337aa}.touch #touch button.wide{font-size:10.5px;letter-spacing:.3px}
@@ -294,6 +294,35 @@ div.hg{background:#ffffff08;border:1px dashed #ffffff2e}
 .hp i{grid-row:span 2;width:24px;height:24px;border-radius:50%;border:2px solid #ffffff40;opacity:.75}
 .hp b{font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hp em{justify-self:start}
 @media(max-width:620px){#hgPlanes{grid-template-columns:repeat(3,minmax(0,1fr))}#hgPaints{grid-template-columns:1fr}}
+
+/* ── Primer vuelo: bienvenida y ayuda de controles ── */
+#welcome{width:min(380px,90vw);text-align:center;padding:26px 24px 22px}
+#welcome .wlogo{display:block;font:italic 900 46px Barlow;color:var(--amber);letter-spacing:1px;line-height:1}
+#welcome p{margin:6px 0 18px;color:#c9d6e2;font-size:15px}
+#welcome button{width:100%}#welcome .primary{height:58px;font-size:18px;margin-bottom:8px}
+#welcome #welcomeMenu{height:40px;font-size:13px;background:transparent}
+#coach{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;max-width:min(760px,94vw);padding:9px 14px;border-radius:14px;background:#0b192be6;border:1px solid #eff9ff35;font-size:13px;color:#dbe6f0;z-index:6}
+#coach[hidden]{display:none}
+#coach span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#coach kbd{font:700 11px Manrope;min-width:22px;height:22px;display:inline-grid;place-content:center;padding:0 6px;border-radius:6px;background:#ffffff1f;border:1px solid #ffffff3d;color:#fff}
+#coach button{height:28px;padding:0 10px;font-size:12px;border-radius:9px;background:#ffffff14}
+@media(max-height:540px){#coach{bottom:94px;font-size:12px;padding:6px 10px;gap:4px 10px}.touch #coach{max-width:min(430px,54vw)}}
+body.coaching #brief{display:none}
+body.photo #coach,body.replay #coach,body.cabin #coach{display:none}
+/* ── Hangar: pinturas ganadas y distintivos ── */
+#hgPaints{grid-template-columns:repeat(2,minmax(0,1fr))}
+button.hp{height:auto!important;text-align:left;justify-content:initial;cursor:pointer;border-style:solid}
+button.hp.sel{border-color:var(--amber)}.hp em.free{background:#57d98f26;color:#7fe3a8}button.hp.sel em.free{background:#ffbc4530;color:var(--amber)}
+.hp i.none{background:repeating-linear-gradient(45deg,#ffffff30 0 4px,transparent 4px 8px)}
+.hp.soon em{white-space:normal;text-transform:none;letter-spacing:0;font-size:10.5px;font-weight:700;border-radius:8px;line-height:1.25}
+#hangarPanel h3 small{color:var(--amber);letter-spacing:.5px;margin-left:6px;text-transform:none}
+#hgBadges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.hb{padding:8px 6px;border-radius:12px;background:#ffffff08;border:1px dashed #ffffff2e;text-align:center;min-width:0;opacity:.5}
+.hb.got{opacity:1;border-style:solid;border-color:#57d98f66;background:#57d98f12}
+.hb i{font-style:normal;font-size:20px;display:block;filter:grayscale(1)}.hb.got i{filter:none}
+.hb b{display:block;font-size:11.5px;line-height:1.2;margin-top:2px}.hb small{display:block;font-size:10px;color:#9fb3c6;line-height:1.25;margin-top:2px}
+#hangarPanel{max-height:92dvh;overflow:auto}
+@media(max-width:620px){#hgBadges{grid-template-columns:repeat(2,minmax(0,1fr))}#hgPaints{grid-template-columns:1fr}}
 </style>
 
 </head>
@@ -367,14 +396,16 @@ div.hg{background:#ffffff08;border:1px dashed #ffffff2e}
     <div id="rank"><span id="rankName"></span><i id="xpBar"><i></i></i><small id="xpText"></small></div>
   </div>
   <button id="resume" class="primary">Continuar vuelo</button>
+  <h3>Misiones del día <small id="dailyCount"></small></h3>
+  <div id="dailyList"></div>
   <h3>Vuelo libre</h3>
   <div class="row3">
     <button id="freeAir">En el aire <kbd>R</kbd></button>
     <button id="takeoff">Desde la pista <kbd>T</kbd></button>
     <button id="approach">Aproximación <kbd>L</kbd></button>
   </div>
-  <h3>Misiones del día <small id="dailyCount"></small></h3>
-  <div id="dailyList"></div>
+  <h3>Misiones cortas <small>3 a 5 minutos</small></h3>
+  <div id="shortList"></div>
   <h3>Desafíos <small id="medalCount"></small></h3>
   <div id="chalList"></div>
   <h3>Carrera <small id="careerInfo"></small></h3>
@@ -411,6 +442,13 @@ div.hg{background:#ffffff08;border:1px dashed #ffffff2e}
   <div id="achList"></div>
   <button class="primary" id="closeAch">Volver</button>
 </section>
+<section id="welcome" class="glass" hidden>
+  <strong class="wlogo">ALTIS</strong>
+  <p>Vuela, arriesga, aterriza.</p>
+  <button class="primary" id="welcomeGo">Volar ahora</button>
+  <button id="welcomeMenu">Ver el menú</button>
+</section>
+<div id="coach" hidden></div>
 <section id="logPanel" class="glass" hidden>
   <h2>Cuaderno de vuelo <small id="logCount"></small></h2>
   <div id="logTotals"></div>
@@ -5348,7 +5386,6 @@ void main() {
     "Aquí irá un avión nuevo": "A new aircraft will go here",
     "Próximamente": "Coming soon",
     "Pinturas": "Paint jobs",
-    "Las pinturas solo cambiarán los colores del avión. No tocan la potencia ni la forma de volar.": "Paint jobs will only change the aircraft's colors. They never affect power or handling.",
     "Lección guiada de despegue y aterrizaje": "Guided takeoff and landing lesson",
     "INSTRUCTOR": "INSTRUCTOR",
     "Potencia al máximo con Mayús y despega recto": "Full throttle with Shift and take off straight",
@@ -5404,6 +5441,89 @@ void main() {
     "Sigue subiendo antes de virar. Más potencia.": "Keep climbing before you turn. More power.",
     "Eso ha sido un golpe, no una toma. Frena.": "That was a thump, not a touchdown. Brake.",
     "Instructor: «{}»": "Instructor: “{}”",
+    "Misiones cortas": "Short missions",
+    "3 a 5 minutos": "3 to 5 minutes",
+    "Volar ahora": "Fly now",
+    "Ver el menú": "Open the menu",
+    "se ganan con medallas": "earned with medals",
+    "De fábrica": "Factory colors",
+    "Poner": "Apply",
+    "Puesta": "Applied",
+    "Las pinturas solo cambian los colores del avión. No tocan la potencia ni la forma de volar.": "Paint jobs only change the aircraft's colors. They never affect power or handling.",
+    "Distintivos": "Badges",
+    "Primer vuelo": "First flight",
+    "Pasa por tres anillos": "Fly through three rings",
+    "Palanca": "Stick",
+    "pilotar": "steer",
+    "potencia": "throttle",
+    "acelerar": "speed up",
+    "o flechas: pilotar": "or arrow keys: steer",
+    "turbo": "boost",
+    "menú": "menu",
+    "Saltar ayuda": "Hide help",
+    "Tu primer vuelo: pasa por los 3 anillos. Gira con A y D o con las flechas.": "Your first flight: fly through the 3 rings. Turn with A and D or the arrow keys.",
+    "Tu primer vuelo: pasa por los 3 anillos. Gira con la palanca.": "Your first flight: fly through the 3 rings. Turn with the stick.",
+    "¡Primer vuelo completado!": "First flight complete!",
+    "¡Hecho! Sigue volando: explota globos, aterriza… o pulsa P para ver las misiones.": "Done! Keep flying: pop balloons, land… or press P to see the missions.",
+    "¡Hecho! Sigue volando: explota globos, aterriza… o abre el menú para ver las misiones.": "Done! Keep flying: pop balloons, land… or open the menu to see the missions.",
+    "¡Correo entregado!": "Mail delivered!",
+    "Reparto hecho. Vuelve y aterriza en la pista.": "Deliveries done. Head back and land on the runway.",
+    "La saca cae lejos": "The mailbag lands too far away",
+    "Despega y suelta una saca (B) en cada destino marcado": "Take off and drop a mailbag (B) on each marked spot",
+    "Despega y pulsa Soltar sobre cada destino marcado": "Take off and tap Drop over each marked spot",
+    "No quedan sacas": "No mailbags left",
+    "Sin sacas": "Out of mailbags",
+    "Entregas": "Deliveries",
+    "Entregas <b>{}</b>/{} · sacas {} · <b>B</b> suelta": "Deliveries <b>{}</b>/{} · mailbags {} · <b>B</b> drops",
+    "Pasa rozando el agua sobre cada balsa para recoger a los náufragos": "Skim the water over each raft to pick up the castaways",
+    "¡Náufrago a bordo!": "Castaway on board!",
+    "Todos a bordo. Vuelve y aterriza en la pista.": "Everyone on board. Head back and land on the runway.",
+    "Rescatados": "Rescued",
+    "Baja a menos de 14 m sobre la balsa": "Get below 14 m over the raft",
+    "Rescatados <b>{}</b>/{}<br>{}": "Rescued <b>{}</b>/{}<br>{}",
+    "la torre de control": "the control tower",
+    "el puente": "the bridge",
+    "el faro": "the lighthouse",
+    "la pista": "the runway",
+    "el lago sur": "the south lake",
+    "Pasa por el centro de cada encuadre para sacar la mejor foto": "Fly through the center of each frame to get the best shot",
+    "¡Foto de portada!": "Cover shot!",
+    "¡Foto!": "Snap!",
+    "Foto movida": "Blurry shot",
+    "Siguiente": "Next",
+    "Foto <b>{}</b>/{}<br>{}: {}": "Photo <b>{}</b>/{}<br>{}: {}",
+    "Viento cruzado de 12 m/s: apunta el morro al viento y aterriza hacia el sur": "12 m/s crosswind: point the nose into the wind and land heading south",
+    "EC-ALT, viento cruzado fuerte del oeste. Pista 18 libre. Con calma.": "EC-ALT, strong crosswind from the west. Runway 18 is clear. Take it easy.",
+    "Viento cruzado · pista a <b>{}</b> km": "Crosswind · runway <b>{}</b> km away",
+    "Correo del valle": "Valley mail run",
+    "Tres sacas, tres destinos y vuelta a casa": "Three mailbags, three stops and back home",
+    "Rescate en el lago": "Lake rescue",
+    "Recoge a tres náufragos rozando el agua": "Pick up three castaways by skimming the water",
+    "Reportaje del valle": "Valley photo shoot",
+    "Cinco fotos: torre, puente, faro, pista y lago": "Five photos: tower, bridge, lighthouse, runway and lake",
+    "Aterrizaje con viento": "Crosswind landing",
+    "Viento cruzado fuerte hasta la pista 18": "Strong crosswind all the way to runway 18",
+    "Completa tu primer vuelo": "Complete your first flight",
+    "Cartero del valle": "Valley mail pilot",
+    "Completa «Correo del valle»": "Complete “Valley mail run”",
+    "Socorrista": "Lifeguard",
+    "Completa «Rescate en el lago»": "Complete “Lake rescue”",
+    "Reportero": "Photojournalist",
+    "Completa «Reportaje del valle»": "Complete “Valley photo shoot”",
+    "Manga de viento": "Windsock",
+    "Completa «Aterrizaje con viento»": "Complete “Crosswind landing”",
+    "Madrugador": "Early bird",
+    "Cumple 1 misión del día": "Complete 1 daily mission",
+    "Habitual del valle": "Valley regular",
+    "Cumple 5 misiones del día": "Complete 5 daily missions",
+    "Leyenda diaria": "Daily legend",
+    "Cumple 15 misiones del día": "Complete 15 daily missions",
+    "Distintivo conseguido": "Badge earned",
+    "Gana medalla en 3 misiones cortas": "Earn a medal in 3 short missions",
+    "Reúne 8 medallas entre desafíos y misiones": "Earn medals in 8 challenges or missions",
+    "Plata u oro en «Rescate en el lago»": "Silver or gold in “Lake rescue”",
+    "Póntela en el hangar": "Apply it in the hangar",
+    "Pintura desbloqueada": "Paint job unlocked",
   };
   var T = (s, ...v) => {
     const tpl = typeof s !== "string", k = tpl ? s.join("{}") : s, o = LANG === "en" ? EN[k] : void 0;
@@ -6762,7 +6882,7 @@ void main(){
   function KQ(Q = "") {
     (GD.clear(),
       (vB = !!Q),
-      ["pausePanel", "help", "achPanel", "results", "logPanel", "hangarPanel"].forEach((A) => (yA(A).hidden = Q !== A)),
+      ["pausePanel", "help", "achPanel", "results", "logPanel", "hangarPanel", "welcome"].forEach((A) => (yA(A).hidden = Q !== A)),
       yA("pauseIcon").setAttribute("d", vB ? "M8 5l10 7-10 7z" : "M8 6v12m8-12v12"),
       (yA("pause").title = vB ? T("Continuar (P)") : T("Menú (P)")),
       yA("pause").setAttribute("aria-label", yA("pause").title),
@@ -7734,10 +7854,10 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
     const parcels = [];
     const parcelGeo = new BoxGeo(1.7, 1.7, 1.7), parcelMat = new MLambert({ color: 13924442, emissive: 2232576 });
     function drop() {
-      const fire = CH.cur && CH.cur.kind === "fire";
-      if (vB || plane.crashed || plane.ground || (CH.cur && CH.cur.id !== "reparto" && !fire)) return;
-      if (fire) {
-        if (CH.state !== "run" || !PXK.fire.canDrop()) return;
+      const kx = CH.cur && PXK[CH.cur.kind], own = !!(kx && kx.canDrop), fire = CH.cur && CH.cur.kind === "fire";
+      if (vB || plane.crashed || plane.ground || (CH.cur && CH.cur.id !== "reparto" && !own)) return;
+      if (own) {
+        if (CH.state !== "run" || !kx.canDrop()) return;
       } else if (CH.cur) {
         if (CH.state !== "run" || CH.data.left <= 0) return;
         CH.data.left--;
@@ -7842,6 +7962,19 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       ((c.textContent = t), (c.hidden = !1), c.classList.remove("tick"), void c.offsetWidth, c.classList.add("tick"));
     }
     let raftTex;
+    // Monta los anillos de un recorrido y coloca el avión al principio (anillos, fotos y primer vuelo).
+    function ringSetup(d) {
+      const rings = course(d), tor = (R) => new TorusGeo(R, R * 0.055, 8, 40);
+      CH.rings = rings.map((r) => {
+        const m = new Mesh(tor(r.R), new MBasic({ color: 16777215, transparent: !0, opacity: 0.25 }));
+        (m.position.copy(r.p), m.lookAt(tmpA.copy(r.p).add(r.n)));
+        const film = new Mesh(new CircleGeo(r.R * 0.97, 32), new MBasic({ color: 16761157, transparent: !0, opacity: 0.07, side: BOTH, depthWrite: !1 }));
+        (m.add(film), CH.grp.add(m));
+        return { p: r.p, n: r.n, R: r.R, m, film, hit: 0, t: 0 };
+      });
+      CH.marks = CH.rings.map((r) => ({ x: r.p.x, z: r.p.z, r: 3.2 }));
+      spawnAir(d.start.p.x, d.start.p.y, d.start.p.z, d.start.h, spec().cruise);
+    }
     function startChallenge(id, o) {
       const d = DEFS.find((x) => x.id === id) || SOLO.find((x) => x.id === id);
       if (!d || locked(d)) return;
@@ -7852,16 +7985,7 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       ((el("chal").hidden = !1), (el("scoreBox").hidden = !0), setText("chalName", d.name.toUpperCase()));
       let counted = !0;
       if (d.kind === "rings") {
-        const rings = course(d), tor = (R) => new TorusGeo(R, R * 0.055, 8, 40);
-        CH.rings = rings.map((r) => {
-          const m = new Mesh(tor(r.R), new MBasic({ color: 16777215, transparent: !0, opacity: 0.25 }));
-          (m.position.copy(r.p), m.lookAt(tmpA.copy(r.p).add(r.n)));
-          const film = new Mesh(new CircleGeo(r.R * 0.97, 32), new MBasic({ color: 16761157, transparent: !0, opacity: 0.07, side: BOTH, depthWrite: !1 }));
-          (m.add(film), CH.grp.add(m));
-          return { p: r.p, n: r.n, R: r.R, m, film, hit: 0, t: 0 };
-        });
-        CH.marks = CH.rings.map((r) => ({ x: r.p.x, z: r.p.z, r: 3.2 }));
-        spawnAir(d.start.p.x, d.start.p.y, d.start.p.z, d.start.h, spec().cruise);
+        ringSetup(d);
       } else if (d.kind === "land") {
         (QM(), (YC = 0), (aD = !1), (teleported = !0), (counted = !1));
         CH.data = { td: null, f: 100 };
@@ -7925,6 +8049,7 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
         };
       }
       PXK[d.kind] && (counted = PXK[d.kind].start(d));
+      d.soft && (counted = !1);
       MET.log("challenge_start", { id: d.id, plane: PLANE_ID[pg] });
       ((rec = []), (recT = 0), (ke = 0), (CH.state = counted ? "count" : "run"), (CH.count = 3), counted && (showCount(3), sfx.count(!1)));
     }
@@ -7944,8 +8069,9 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       if (!d || CH.state === "done") return;
       CH.state = "done";
       const m = medalOf(d, value), old = save.best[d.id], oldM = save.medals[d.id] || 0, better = value > 0 && (old == null || (d.lower ? value < old : value > old));
-      (better && (save.best[d.id] = value), better && d.kind === "rings" && (save.ghost[d.id] = rec.slice()), m > oldM && ((save.medals[d.id] = m), addXP([0, 200, 450, 900][m] - [0, 200, 450, 900][oldM])), dirty());
-      (m === 3 && (ach("oro"), CG.happy()), DEFS.every((x) => x.rank || save.medals[x.id] === 3) && ach("todo"));
+      (better && (save.best[d.id] = value), better && (d.kind === "rings" || d.ghost) && (save.ghost[d.id] = rec.slice()), m > oldM && ((save.medals[d.id] = m), addXP([0, 200, 450, 900][m] - [0, 200, 450, 900][oldM])), dirty());
+      (m === 3 && (ach("oro"), CG.happy()), DEFS.every((x) => x.rank || x.short || save.medals[x.id] === 3) && ach("todo"));
+      rewardCheck(d, value, m);
       (value > 0 && addXP(30 + 20 * m), dailyCheck(d, value, m));
       (MET.log("challenge_end", { id: d.id, result: value > 0 ? "ok" : "fail", medal: m }), flightEnd("desafio", { medal: m, value }));
       const md = el("resMedal");
@@ -7960,6 +8086,19 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
         CH.tok === tok && (clearChallenge(), (CH.lastId = d.id), KQ("results"));
       }, 900);
     }
+    // ¿Ha cruzado el avión el plano del anillo actual? Devuelve { res: 1 dentro | 2 fallado, off: metros al centro, r }.
+    function ringStep() {
+      const r = CH.rings[CH.idx], P = plane.pos;
+      const d0 = tmpA.copy(prevPos).sub(r.p).dot(r.n), d1 = tmpB.copy(P).sub(r.p).dot(r.n);
+      let res = 0, off = 0;
+      if (d0 < 0 && d1 >= 0) {
+        off = tmpC.copy(prevPos).lerp(P, d0 / (d0 - d1)).distanceTo(r.p);
+        res = off <= r.R + 1.5 ? 1 : off < r.R * 7 ? 2 : 0;
+      } else if (d1 > 320) res = 2;
+      if (!res) return null;
+      ((r.hit = res), (r.t = now), CH.idx++);
+      return { res, off, r };
+    }
     function challengeFrame(dt) {
       const d = CH.cur, P = plane.pos;
       if (!d || CH.state !== "run" || plane.crashed) return;
@@ -7967,18 +8106,12 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       if (PXK[d.kind]) return PXK[d.kind].frame(dt, d, D);
       if (d.kind === "rings") {
         CH.t += dt;
-        const r = CH.rings[CH.idx];
-        const d0 = tmpA.copy(prevPos).sub(r.p).dot(r.n), d1 = tmpB.copy(P).sub(r.p).dot(r.n);
-        let res = 0;
-        if (d0 < 0 && d1 >= 0) {
-          const off = tmpC.copy(prevPos).lerp(P, d0 / (d0 - d1)).distanceTo(r.p);
-          res = off <= r.R + 1.5 ? 1 : off < r.R * 7 ? 2 : 0;
-        } else if (d1 > 320) res = 2;
+        const pass = ringStep(), res = pass ? pass.res : 0, r = pass && pass.r;
         if (res) {
-          ((r.hit = res), (r.t = now), CH.idx++);
           res === 1
             ? (sfx.ring(CH.idx - 1), flash("#ffbc45"), shake(0.18), burst(r.p, 22, r.R * 1.3, 0.9, 1.6, 0.4, [1, 0.85, 0.3], 1, 0, 1), (boost = Math.min(1, boost + 0.12)))
             : ((CH.pen += 5), sfx.miss(), pop(T("Anillo fallado"), "+5 s", "bad"));
+          if (CH.idx >= CH.rings.length && d.soft) return softFinish(d);
           if (CH.idx >= CH.rings.length) return finish(Math.round((CH.t + CH.pen) * 10) / 10, [[T("Tiempo de vuelo"), fmtT(CH.t)], [T("Penalización"), CH.pen ? `+${CH.pen} s` : T("ninguna")]]);
         }
         const nx = CH.rings[CH.idx];
@@ -8200,7 +8333,9 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
     }
     function panel(id) {
       CG.play(!id && !plane.crashed);
-      id === "pausePanel" && menuRefresh();
+      id === "pausePanel" && (save.seen || ((save.seen = 1), dirty()), menuRefresh());
+      id && id !== "welcome" && coach(!1);
+      !id && CH.cur === FIRST && coach(!0);
       id === "logPanel" && logPanel();
       id === "hangarPanel" && hangarPanel();
       if (id === "achPanel") {
@@ -8212,7 +8347,7 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
     function boot() {
       dailyBoot();
       DEFS.forEach((d) => {
-        const b = document.createElement("button"), list = el(d.rank ? "careerList" : "chalList");
+        const b = document.createElement("button"), list = el(d.short ? "shortList" : d.rank ? "careerList" : "chalList");
         ((b.id = "ch_" + d.id), (b.innerHTML = `<i class="cm"></i><span class="ct"><span>${d.name}</span><small></small></span>`));
         b.onclick = () => {
           (gesture(), sfx.click(), startChallenge(d.id, {}), b.blur());
@@ -8248,6 +8383,8 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
         resNext: () => startChallenge(nextDef(baseDef(CH.lastId)).id, {}),
         logBtn: () => KQ("logPanel"),
         hangarBtn: () => KQ("hangarPanel"),
+        welcomeGo: firstFlight,
+        welcomeMenu: () => ((save.seen = 1), dirty(), KQ("pausePanel")),
         lessonBtn: () => ((LESSON.plane = pg), startChallenge("instructor", {})),
         closeLog: () => KQ("pausePanel"),
         resMenu: () => KQ("pausePanel"),
@@ -8267,7 +8404,8 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       for (const ev of ["touchend", "click"]) addEventListener(ev, () => au.ctx && au.on && au.ctx.state === "suspended" && au.ctx.resume(), { passive: !0 });
       // Modo CrazyGames: sin botón ni tecla de pantalla completa, y sin usar Escape.
       CGMODE && (el("fullscreen").remove(), delete keys.KeyF, delete keys.Escape);
-      (buildTouch(), soundIcon(), addEventListener("pagehide", persist), KQ("pausePanel"), (booted = !0));
+      (buildTouch(), soundIcon(), addEventListener("pagehide", persist), KQ(isNew() ? "welcome" : "pausePanel"), (booted = !0));
+      (applyPaint(save.paint && paintOwned(save.paint) ? save.paint : ""), paintCheck());
     }
 
     // ───────────────────────── Bucle ─────────────────────────
@@ -8460,7 +8598,7 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
     }
     function radioFrame(dt) {
       radioEl.hidden || (performance.now() > radioUntil && (radioEl.hidden = !0));
-      if (dt <= 0 || plane.crashed || (CH.cur && CH.cur.kind === "lesson")) return; // en la lección habla el instructor, no la torre
+      if (dt <= 0 || plane.crashed || (CH.cur && (CH.cur.kind === "lesson" || CH.cur.soft))) return; // en la lección habla el instructor, no la torre
       const P = plane.pos, g = plane.ground;
       if (R.clear && (R.clear -= dt) <= 0) ((R.clear = 0), g && radio(T`EC-ALT, pista 36, autorizado a despegar, ${windTxt()}.`));
       !g && R.wasGround && aglNow > 8 && rcool("up", 20) && radio(pick([T("EC-ALT en el aire. Buen vuelo."), T("EC-ALT, despegue a la hora. Disfrute del valle."), T("Recibido, EC-ALT. El cielo es suyo.")]));
@@ -8583,10 +8721,12 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
     }
     let rec = [], recT = 0;
     function ghostFrame(dt) {
-      const d = CH.cur, on = d && d.kind === "rings" && CH.state === "run";
+      const d = CH.cur, on = d && (d.kind === "rings" || d.ghost) && !d.soft && CH.state === "run";
       if (!on) return void (ghostMesh.visible = !1);
-      if ((recT += dt) >= 0.1) ((recT -= 0.1), rec.push(+plane.pos.x.toFixed(1), +plane.pos.y.toFixed(1), +plane.pos.z.toFixed(1), +plane.rot.x.toFixed(3), +plane.rot.y.toFixed(3), +plane.rot.z.toFixed(3), +plane.rot.w.toFixed(3)));
-      const G = save.ghost[d.id], f = CH.t / 0.1, i = Math.floor(f) * 7;
+      // Los circuitos de anillos graban 10 muestras por segundo; las misiones cortas, 4 (son más largas).
+      const step = d.kind === "rings" ? 0.1 : 0.25;
+      for (; CH.t >= recT; recT += step) (rec.push(+plane.pos.x.toFixed(1), +plane.pos.y.toFixed(1), +plane.pos.z.toFixed(1), +plane.rot.x.toFixed(3), +plane.rot.y.toFixed(3), +plane.rot.z.toFixed(3), +plane.rot.w.toFixed(3)));
+      const G = save.ghost[d.id], f = CH.t / step, i = Math.floor(f) * 7;
       if (!G || i + 13 >= G.length) return void (ghostMesh.visible = !1);
       const k = f - Math.floor(f);
       (ghostMesh.position.set(G[i] + (G[i + 7] - G[i]) * k, G[i + 1] + (G[i + 8] - G[i + 1]) * k, G[i + 2] + (G[i + 9] - G[i + 2]) * k), ghostMesh.quaternion.set(G[i + 3], G[i + 4], G[i + 5], G[i + 6]).slerp(tmpQ.set(G[i + 10], G[i + 11], G[i + 12], G[i + 13]), k));
@@ -8814,7 +8954,7 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
         t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
       };
-      const pool = DEFS.filter((d) => !d.rank).map((d) => d.id), goals = [0, 1, 2], out = [];
+      const pool = DEFS.filter((d) => !d.rank && !d.short).map((d) => d.id), goals = [0, 1, 2], out = [];
       for (let i = 0; i < 3; i++) out.push({ id: pool.splice(Math.floor(r() * pool.length), 1)[0], goal: goals.splice(Math.floor(r() * goals.length), 1)[0], env: ENVS[Math.floor(r() * ENVS.length)] });
       return out;
     }
@@ -8832,7 +8972,7 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       if (CH.daily == null) return;
       const list = daily(), i = CH.daily, m = list[i];
       if (!m || m.id !== d.id || save.daily.done[i] || !(value > 0) || medal < m.goal) return;
-      ((save.daily.done[i] = 1), addXP(DAILY_XP), toast("\u{1F4C5}", dailyTitle(m), `+${DAILY_XP} XP`, T("Misión del día cumplida")));
+      ((save.daily.done[i] = 1), dailyReward(), addXP(DAILY_XP), toast("\u{1F4C5}", dailyTitle(m), `+${DAILY_XP} XP`, T("Misión del día cumplida")));
       save.daily.done.every(Boolean) && (addXP(DAILY_BONUS), toast("\u{1F31F}", T("Las tres misiones del día"), `+${DAILY_BONUS} XP`, T("Día completo")));
       dirty();
     }
@@ -8904,7 +9044,8 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
     const nextDef = (d) => DEFS.slice(DEFS.indexOf(d) + 1).find((x) => !locked(x));
     // ───────────────────────── Hangar ─────────────────────────
     // Hoy todo lo que hay aquí es gratis: los 3 aviones, el valle, los desafíos y la escuela.
-    // Los huecos «próximamente» solo enseñan dónde irían aviones y pinturas nuevos.
+    // Los dos huecos «próximamente» solo enseñan dónde irían aviones nuevos. Las tres pinturas
+    // se ganan con medallas (reglas en PAINT_RULES); no tienen precio ni botón de compra.
     //
     // COMPRAS FUTURAS: aquí no hay precios, botones de pago, anuncios ni suscripciones, y no
     // deben añadirse sin más. Vender algo necesitará, como mínimo, (1) una cuenta de jugador
@@ -8920,9 +9061,9 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       ],
       slots: 2, // huecos de avión extra, sin contenido todavía
       paints: [
-        { id: "rojo", name: T("Rojo acrobático"), tint: [1, 0.42, 0.36], soon: !0 },
-        { id: "noche", name: T("Azul noche"), tint: [0.4, 0.55, 1], soon: !0 },
-        { id: "rescate", name: T("Amarillo rescate"), tint: [1, 0.86, 0.3], soon: !0 },
+        { id: "rojo", name: T("Rojo acrobático"), tint: [1, 0.42, 0.36] },
+        { id: "noche", name: T("Azul noche"), tint: [0.4, 0.55, 1] },
+        { id: "rescate", name: T("Amarillo rescate"), tint: [1, 0.86, 0.3] },
       ],
     };
     const paintCol = new Col();
@@ -8946,10 +9087,19 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
         `<h3>${T("Aviones")}</h3><div id="hgPlanes">` +
         HANGAR.free.map((p) => `<button class="hg${p.i === pg ? " sel" : ""}" data-i="${p.i}">${PLANE_SVG}<b>${Yg[p.i].name}</b><small>${T`Crucero ${kmh(Yg[p.i].cruise)} km/h`}<br>${p.note}</small><em class="free">${p.i === pg ? T("En uso") : T("Gratis")}</em></button>`).join("") +
         Array.from({ length: HANGAR.slots }, () => `<div class="hg soon">${PLANE_SVG}<b>${T("Hueco libre")}</b><small>${T("Aquí irá un avión nuevo")}</small><em>${T("Próximamente")}</em></div>`).join("") +
-        `</div><h3>${T("Pinturas")}</h3><div id="hgPaints">` +
-        HANGAR.paints.map((p) => `<div class="hp soon"><i style="background:rgb(${p.tint.map((c) => Math.round(c * 255)).join(",")})"></i><b>${p.name}</b><em>${T("Próximamente")}</em></div>`).join("") +
-        `</div><p class="hnote">${T("Las pinturas solo cambiarán los colores del avión. No tocan la potencia ni la forma de volar.")}</p>` +
-        `<button class="primary" id="closeHangar">${T("Volver")}</button>`;
+        `</div><h3>${T("Pinturas")} <small>${T("se ganan con medallas")}</small></h3><div id="hgPaints">` +
+        `<button class="hp${save.paint ? "" : " sel"}" data-p=""><i class="none"></i><b>${T("De fábrica")}</b><em class="free">${save.paint ? T("Poner") : T("Puesta")}</em></button>` +
+        HANGAR.paints.map((p) => {
+          const own = paintOwned(p.id), [a, b] = PAINT_RULES[p.id].prog(), sw = `<i style="background:rgb(${p.tint.map((c) => Math.round(c * 255)).join(",")})"></i>`;
+          return own
+            ? `<button class="hp${save.paint === p.id ? " sel" : ""}" data-p="${p.id}">${sw}<b>${p.name}</b><em class="free">${save.paint === p.id ? T("Puesta") : T("Poner")}</em></button>`
+            : `<div class="hp soon">${sw}<b>${p.name}</b><em>${PAINT_RULES[p.id].how()} · ${Math.min(a, b)}/${b}</em></div>`;
+        }).join("") +
+        `</div><p class="hnote">${T("Las pinturas solo cambian los colores del avión. No tocan la potencia ni la forma de volar.")}</p>` +
+        `<h3>${T("Distintivos")} <small>${Object.keys(save.badges).length}/${BADGES.length}</small></h3><div id="hgBadges">` +
+        BADGES.map(([id, ico, name, how]) => `<div class="hb${save.badges[id] ? " got" : ""}" title="${how}"><i>${ico}</i><b>${name}</b><small>${how}</small></div>`).join("") +
+        `</div><button class="primary" id="closeHangar">${T("Volver")}</button>`;
+      for (const b of el("hangarPanel").querySelectorAll("button.hp")) b.onclick = () => (sfx.click(), setPaint(b.dataset.p), hangarPanel());
       for (const b of el("hangarPanel").querySelectorAll("button.hg")) b.onclick = () => (gesture(), sfx.click(), setPlane(+b.dataset.i));
       el("closeHangar").onclick = () => (sfx.click(), KQ("pausePanel"));
     }
@@ -9082,6 +9232,242 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
     function lessonRefresh() {
       el("lessonBtn").querySelector("small").textContent = `${Yg[pg].name} · ` + (save.lesson != null ? T`mejor nota ${String(save.lesson).replace(".", DECSEP)} / 10` : LESSON.desc);
     }
+    // ───────────────────────── Primer vuelo (jugador nuevo) ─────────────────────────
+    // Quien entra por primera vez ve una tarjeta con un solo botón y empieza volando, con un
+    // objetivo corto (tres anillos valle abajo) y la ayuda de controles a la vista. Quien ya ha
+    // jugado sigue viendo el menú de siempre. No hay cuenta atrás ni panel de resultados: al
+    // pasar el tercer anillo el vuelo continúa como vuelo libre.
+    const FIRST = { id: "primer", name: T("Primer vuelo"), kind: "rings", soft: !0, plane: 0, n: 3, R: 44, lead: 380, desc: T("Pasa por tres anillos"), path: [[-620, 1090, 2210], [-520, 1040, 1700], [-330, 980, 1150], [-120, 920, 600], [60, 860, 50]] };
+    SOLO.push(FIRST);
+    const isNew = () => !save.seen;
+    save.seen || ((save.xp > 0 || save.log.length > 0 || save.crashes > 0 || save.balloons.length > 0 || Object.keys(save.best).length > 0) && (save.seen = 1));
+    function coach(on) {
+      const c = el("coach");
+      c.hidden = !on || !!save.coachOff;
+      document.body.classList.toggle("coaching", !c.hidden);
+      if (c.hidden || c.firstChild) return;
+      const k = (...a) => a.map((x) => `<kbd>${x}</kbd>`).join("");
+      c.innerHTML =
+        (COARSE
+          ? `<span><b>${T("Palanca")}</b> ${T("pilotar")}</span><span>${k("+", "−")} ${T("potencia")}</span><span>${k(T("Turbo Freno"))} ${T("acelerar")}</span>`
+          : `<span>${k("W", "A", "S", "D")} ${T("o flechas: pilotar")}</span><span>${k(T("Mayús"), "Ctrl")} ${T("potencia")}</span><span>${k(T("Espacio"))} ${T("turbo")}</span><span>${k("P")} ${T("menú")}</span>`) +
+        `<button id="coachSkip">${T("Saltar ayuda")} ✕</button>`;
+      el("coachSkip").onclick = (e) => (e.stopPropagation(), (save.coachOff = 1), dirty(), coach(!1), e.target.blur());
+    }
+    function firstFlight() {
+      (gesture(), sfx.click(), startChallenge("primer", {}), coach(!0));
+      Cg(K(T("Tu primer vuelo: pasa por los 3 anillos. Gira con A y D o con las flechas."), T("Tu primer vuelo: pasa por los 3 anillos. Gira con la palanca.")), 9);
+    }
+    function softFinish(d) {
+      if (CH.state === "done") return;
+      ((CH.state = "done"), (save.seen = 1), dirty());
+      (MET.log("challenge_end", { id: d.id, result: "ok", medal: 0 }), addXP(150), badge("primer"));
+      (sfx.fanfare(2), flash("#7df0b5"), pop(T("¡Primer vuelo completado!"), "+150 XP", "big"));
+      Cg(K(T("¡Hecho! Sigue volando: explota globos, aterriza… o pulsa P para ver las misiones."), T("¡Hecho! Sigue volando: explota globos, aterriza… o abre el menú para ver las misiones.")), 10);
+      const tok = CH.tok;
+      setTimeout(() => {
+        CH.tok === tok && (clearChallenge(), (CH.lastId = ""), (el("chal").hidden = !0), (el("scoreBox").hidden = !1), coach(!1));
+      }, 1500);
+    }
+
+    // ───────────────────────── Misiones cortas (3 a 5 minutos) ─────────────────────────
+    // Usan el mismo valle, los mismos aviones y las mecánicas que ya había (soltar carga, rozar el
+    // agua, anillos, aterrizar). Cada una guarda su mejor marca y el fantasma de ese vuelo.
+    // La física de vuelo no cambia: el viento de «Aterrizaje con viento» es el viento fuerte que
+    // ya se podía elegir en Menú → Mundo.
+    const pad = (x, z, col, y) => {
+      const g = new Grp(), h = y == null ? fg(x, z) : y;
+      const disc = new Mesh(new CircleGeo(15, 28).rotateX(-Math.PI / 2), new MBasic({ color: col, transparent: !0, opacity: 0.85, depthWrite: !1 }));
+      const beam = new Mesh(new CylGeo(1.8, 1.8, 240, 8, 1, !0), new MBasic({ color: col, transparent: !0, opacity: 0.3, blending: ADD, depthWrite: !1, side: BOTH, fog: !1 }));
+      ((disc.position.y = 0.7), (beam.position.y = 122), g.add(disc, beam), g.position.set(x, h, z), CH.grp.add(g));
+      return { x, y: h, z, g, done: !1 };
+    };
+    const reticle = (col) => {
+      const ret = new Mesh(new RingGeo(9, 11.5, 40).rotateX(-Math.PI / 2), new MBasic({ color: col, transparent: !0, opacity: 0.95, side: BOTH, depthWrite: !1, fog: !1 }));
+      return (CH.grp.add(ret), ret);
+    };
+    const nearest = (list) => {
+      let best = null, bd = 1e9;
+      for (const t of list) {
+        if (t.done) continue;
+        const dd = Math.hypot(plane.pos.x - t.x, plane.pos.z - t.z);
+        dd < bd && ((bd = dd), (best = t));
+      }
+      return best;
+    };
+    const HOME = { x: 0, y: FIELD + 2, z: 0 };
+    // Fase final común: volver, aterrizar en la pista y parar. Devuelve true cuando está parado.
+    const landHooks = (ready) => {
+      CH.onLand = (f, onRwy) => {
+        ready() && onRwy && (CH.data.down = !0);
+      };
+      CH.onBump = () => {
+        ready() && aglNow < 3 && onRunway() && (CH.data.down = !0);
+      };
+    };
+    const stopped = (D) => D.down && plane.ground && speedNow < 1.5;
+    const condRow = () => [T("Estado del avión"), plane.damage > 0 ? T("con abolladuras") : T("impecable")];
+
+    // 1 · Correo del valle: despega, suelta tres sacas en sus destinos y vuelve a aterrizar.
+    const MAIL = [[-420, 1200], [450, -2050], [-250, -3000]];
+    PXK.mail = {
+      start() {
+        gt(!0);
+        const stops = MAIL.map(([x, z]) => pad(x, z, 16761157, Math.max(fg(x, z), WATER + 0.4)));
+        ((CH.data = { stops, ret: reticle(16761157), bags: 6, got: 0, down: !1 }), landHooks(() => CH.data.got >= MAIL.length));
+        CH.onParcel = (q) => {
+          const D = CH.data;
+          let hit = null;
+          for (const s of D.stops) !s.done && Math.hypot(q.x - s.x, q.z - s.z) < 42 && (hit = s);
+          hit ? ((hit.done = !0), (hit.g.visible = !1), D.got++, sfx.ring(D.got + 2), flash("#7df0b5"), pop(T("¡Correo entregado!"), `${D.got}/${MAIL.length}`, "big"), D.got >= MAIL.length && Cg(T("Reparto hecho. Vuelve y aterriza en la pista."), 6)) : pop(T("La saca cae lejos"), "", "bad");
+        };
+        Cg(K(T("Despega y suelta una saca (B) en cada destino marcado"), T("Despega y pulsa Soltar sobre cada destino marcado")), 8);
+        return !1;
+      },
+      canDrop() {
+        const D = CH.data;
+        if (D.got >= MAIL.length) return !1;
+        if (D.bags < 1) return (Cg(T("No quedan sacas"), 2.5), !1);
+        return (D.bags--, !0);
+      },
+      frame(dt, d, D) {
+        (speedNow > 2 || CH.t > 0) && (CH.t += dt);
+        const t = nearest(D.stops);
+        (impactPoint(D.ret.position), (D.ret.visible = !!t && D.bags > 0 && !plane.ground), D.ret.scale.setScalar(1 + 0.08 * Math.sin(now * 7)));
+        ((CH.target = t ? { x: t.x, y: t.y + 30, z: t.z } : HOME), (CH.marks = D.stops.filter((s) => !s.done).map((s) => ({ x: s.x, z: s.z, r: 6, col: "#ffbc45" }))));
+        if (t && D.bags < 1 && !parcels.length) return finish(0, [[T("Resultado"), T("Sin sacas")], [T("Entregas"), `${D.got} / ${MAIL.length}`]]);
+        if (stopped(D)) return finish(Math.round(CH.t * 10) / 10, [[T("Entregas"), `${D.got} / ${MAIL.length}`], [T("Tiempo total"), fmtT(CH.t)], condRow()]);
+      },
+      hud: (D) => [fmtT(CH.t), D.got >= MAIL.length ? (D.down ? T("Frena hasta parar") : T("Vuelve y aterriza")) : NOB(T`Entregas <b>${D.got}</b>/${MAIL.length} · sacas ${D.bags} · <b>B</b> suelta`)],
+    };
+
+    // 2 · Rescate en el lago: pasa rozando el agua sobre tres balsas para recoger a sus ocupantes y aterriza.
+    const RESCUE = [[1250, 500], [750, -1700], [1000, -3600]];
+    PXK.rescue = {
+      start() {
+        const rafts = RESCUE.map(([x, z]) => pad(x, z, 16737843, WATER + 0.5));
+        ((CH.data = { rafts, got: 0, down: !1, acc: 0 }), landHooks(() => CH.data.got >= RESCUE.length));
+        (spawnAir(500, FIELD + 240, 900, 1.2, spec().cruise), Cg(T("Pasa rozando el agua sobre cada balsa para recoger a los náufragos"), 8));
+        return !0;
+      },
+      frame(dt, d, D) {
+        CH.t += dt;
+        const P = plane.pos, t = nearest(D.rafts);
+        for (D.acc += dt * 5; D.acc > 1; D.acc--)
+          for (const r of D.rafts) r.done || emit(tmpA.set(r.x, r.y + 3, r.z), tmpB.set(AM.x * 0.4 + (Math.random() - 0.5) * 2, 9 + Math.random() * 3, AM.z * 0.4 + (Math.random() - 0.5) * 2), 5, 6, 26, 1, 0.42, 0.12, 0.7, 0, 0.1);
+        if (t && Math.hypot(P.x - t.x, P.z - t.z) < 45 && aglNow < 14 && !plane.ground) {
+          ((t.done = !0), (t.g.visible = !1), D.got++, sfx.ring(D.got + 2), flash("#7df0b5"), pop(T("¡Náufrago a bordo!"), `${D.got}/${RESCUE.length}`, "big"), burst(tmpA.set(t.x, t.y + 2, t.z), 26, 8, 2, 5, 12, [0.95, 0.97, 1], 0.6, -3, 0.5));
+          D.got >= RESCUE.length && Cg(T("Todos a bordo. Vuelve y aterriza en la pista."), 6);
+        }
+        ((CH.target = t ? { x: t.x, y: t.y + 8, z: t.z } : HOME), (CH.marks = D.rafts.filter((r) => !r.done).map((r) => ({ x: r.x, z: r.z, r: 6, col: "#ff6a3d" }))));
+        if (stopped(D)) return finish(Math.round(CH.t * 10) / 10, [[T("Rescatados"), `${D.got} / ${RESCUE.length}`], [T("Tiempo total"), fmtT(CH.t)], condRow()]);
+      },
+      hud: (D) => [fmtT(CH.t), D.got >= RESCUE.length ? (D.down ? T("Frena hasta parar") : T("Vuelve y aterriza")) : T`Rescatados <b>${D.got}</b>/${RESCUE.length}<br>${T("Baja a menos de 14 m sobre la balsa")}`],
+    };
+
+    // 3 · Reportaje: cinco encuadres (torre, puente, faro, pista y lago sur). Puntúa lo centrado que pasas.
+    const SHOTS = [
+      [T("la torre de control"), [175, FIELD + 55, -91], [0.31, 0, -0.95], 28],
+      [T("el puente"), [BR.xc, BR.top + 25, BR.z], [0, 0, -1], 24],
+      [T("el faro"), [LH.x + 55, LH.top + 3, LH.z], [-0.22, 0, -0.97], 28],
+      [T("la pista"), [0, FIELD + 34, -500], [0, 0, 1], 28],
+      [T("el lago sur"), [1600, WATER + 40, 1700], [0.59, 0, 0.81], 30],
+    ];
+    PXK.photo = {
+      start(d) {
+        d.rings || ((d.rings = SHOTS.map(([, p, n, R]) => ({ p: new V3(...p), n: new V3(...n).normalize(), R }))), (d.start = { p: new V3(-150, FIELD + 130, 900), h: Math.atan2(325, 991) }));
+        (ringSetup(d), (CH.data = { pts: 0, shots: [] }), Cg(T("Pasa por el centro de cada encuadre para sacar la mejor foto"), 7));
+        return !0;
+      },
+      frame(dt, d, D) {
+        CH.t += dt;
+        const pass = ringStep();
+        if (pass) {
+          const pts = pass.res === 1 ? Math.round(40 + 60 * clamp(1 - pass.off / pass.r.R, 0, 1)) : 0;
+          ((D.pts += pts), D.shots.push(pts));
+          pts ? (sfx.count(!0), flash("#ffffff"), shake(0.12), pop(pts >= 90 ? T("¡Foto de portada!") : T("¡Foto!"), "+" + pts, pts >= 90 ? "big" : "")) : (sfx.miss(), pop(T("Foto movida"), "+0", "bad"));
+          if (CH.idx >= CH.rings.length) return finish(D.pts, SHOTS.map(([name], i) => [CAP(name), `${D.shots[i]} pts`]).concat([[T("Tiempo"), fmtT(CH.t)]]));
+        }
+        const nx = CH.rings[CH.idx];
+        CH.target = { x: nx.p.x, y: nx.p.y, z: nx.p.z };
+      },
+      hud: (D) => [`${D.pts} pts`, T`Foto <b>${Math.min(CH.idx + 1, SHOTS.length)}</b>/${SHOTS.length}<br>${T("Siguiente")}: ${SHOTS[Math.min(CH.idx, SHOTS.length - 1)][0]}`],
+    };
+
+    // 4 · Aterrizaje con viento: llegada desde el norte con viento cruzado fuerte (el nivel 2 de Menú → Mundo).
+    PXK.wind = {
+      start() {
+        ((CH.data = { td: null, f: 100 }), (CH.target = { x: 0, y: FIELD, z: -571 }));
+        CH.onLand = (f, onRwy, vs, drift, x, z) => {
+          (CH.data.td || (CH.data.td = { z, x, rw: onRwy }), (CH.data.f = Math.min(CH.data.f, f)));
+        };
+        CH.onBump = () => {
+          aglNow < 3 && (CH.data.td || (CH.data.td = { z: plane.pos.z, x: plane.pos.x, rw: onRunway() }), (CH.data.f = Math.min(CH.data.f, 30)));
+        };
+        (spawnAir(400, FIELD + 650, -6300, Math.PI, spec().cruise), Cg(T("Viento cruzado de 12 m/s: apunta el morro al viento y aterriza hacia el sur"), 8), radio(T("EC-ALT, viento cruzado fuerte del oeste. Pista 18 libre. Con calma.")));
+        return !0;
+      },
+      frame(dt, d, D) {
+        CH.t += dt;
+        if (D.td && plane.ground && speedNow < 1.5) {
+          if (!D.td.rw || !onRunway()) return finish(0, [[T("Resultado"), T("Fuera de pista")]]);
+          const dz2 = Math.abs(D.td.z + 571), zone = clamp(1 - dz2 / 330, 0, 1), dmg = plane.damage > 0;
+          return finish(Math.max(1, Math.round(0.7 * D.f + 30 * zone) - (dmg ? 25 : 0)), [[T("Suavidad y centrado"), `${D.f} / 100`], [T("Distancia a la zona de contacto"), `${dz2.toFixed(0)} m`], [T("Daños"), dmg ? "−25" : T("ninguno")], [T("Tiempo"), fmtT(CH.t)]]);
+        }
+      },
+      hud: (D) => [`${Math.max(0, aglNow).toFixed(0)} m`, D.td ? T("Frena hasta parar") : T`Viento cruzado · pista a <b>${(Math.hypot(plane.pos.x, plane.pos.z) / 1000).toFixed(1).replace(".", DECSEP)}</b> km`],
+    };
+    DEFS.push(
+      { id: "m_correo", short: !0, ghost: !0, name: T("Correo del valle"), plane: 0, kind: "mail", desc: T("Tres sacas, tres destinos y vuelta a casa"), lower: !0, medals: [330, 275, 235] },
+      { id: "m_rescate", short: !0, ghost: !0, name: T("Rescate en el lago"), plane: 0, kind: "rescue", desc: T("Recoge a tres náufragos rozando el agua"), lower: !0, medals: [300, 245, 205] },
+      { id: "m_foto", short: !0, ghost: !0, name: T("Reportaje del valle"), plane: 0, kind: "photo", desc: T("Cinco fotos: torre, puente, faro, pista y lago"), medals: [230, 340, 430] },
+      { id: "m_viento", short: !0, ghost: !0, name: T("Aterrizaje con viento"), plane: 0, kind: "wind", desc: T("Viento cruzado fuerte hasta la pista 18"), medals: [55, 72, 86], env: { wind: 2 } },
+    );
+
+    // ───────────────────────── Recompensas: distintivos y pinturas ─────────────────────────
+    // Nada de esto cuesta dinero ni se compra: se gana jugando. Los distintivos se ven en el hangar.
+    // Las pinturas se ganan con medallas y solo cambian colores (ver applyPaint).
+    const shortDefs = () => DEFS.filter((d) => d.short);
+    const BADGES = [
+      ["primer", "\u{1F6EB}", T("Primer vuelo"), T("Completa tu primer vuelo")],
+      ["m_correo", "\u{1F4EE}", T("Cartero del valle"), T("Completa «Correo del valle»")],
+      ["m_rescate", "\u{1F6DF}", T("Socorrista"), T("Completa «Rescate en el lago»")],
+      ["m_foto", "\u{1F4F8}", T("Reportero"), T("Completa «Reportaje del valle»")],
+      ["m_viento", "\u{1F32C}\uFE0F", T("Manga de viento"), T("Completa «Aterrizaje con viento»")],
+      ["dia1", "\u{1F4C5}", T("Madrugador"), T("Cumple 1 misión del día")],
+      ["dia5", "\u{1F4C6}", T("Habitual del valle"), T("Cumple 5 misiones del día")],
+      ["dia15", "\u{1F31F}", T("Leyenda diaria"), T("Cumple 15 misiones del día")],
+    ];
+    save.badges || (save.badges = {});
+    function badge(id) {
+      if (save.badges[id]) return;
+      const b = BADGES.find((x) => x[0] === id);
+      b && ((save.badges[id] = Date.now()), dirty(), toast(b[1], b[2], b[3], T("Distintivo conseguido")), sfx.fanfare(1));
+    }
+    const medalsIn = (list) => list.filter((d) => save.medals[d.id] > 0).length;
+    const PAINT_RULES = {
+      rojo: { how: () => T("Gana medalla en 3 misiones cortas"), prog: () => [medalsIn(shortDefs()), 3] },
+      noche: { how: () => T("Reúne 8 medallas entre desafíos y misiones"), prog: () => [medalsIn(DEFS), 8] },
+      rescate: { how: () => T("Plata u oro en «Rescate en el lago»"), prog: () => [Math.min(save.medals.m_rescate || 0, 2), 2] },
+    };
+    save.paints || (save.paints = {});
+    const paintOwned = (id) => !!save.paints[id];
+    function paintCheck() {
+      for (const p of HANGAR.paints) {
+        const [a, b] = PAINT_RULES[p.id].prog();
+        a >= b && !save.paints[p.id] && ((save.paints[p.id] = Date.now()), dirty(), toast("\u{1F3A8}", p.name, T("Póntela en el hangar"), T("Pintura desbloqueada")), sfx.fanfare(1));
+      }
+    }
+    function setPaint(id) {
+      ((save.paint = id && paintOwned(id) ? id : ""), dirty(), applyPaint(save.paint));
+    }
+    function rewardCheck(d, value, m) {
+      (value > 0 && d.short && badge(d.id), paintCheck());
+    }
+    function dailyReward() {
+      save.dailyTotal = (save.dailyTotal || 0) + 1;
+      (badge("dia1"), save.dailyTotal >= 5 && badge("dia5"), save.dailyTotal >= 15 && badge("dia15"), dirty());
+    }
 
     function frame(dt, real) {
       now += dt;
@@ -9124,7 +9510,7 @@ void main(){vc=pcolor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min
       staticBoxes,
       world,
       boot,
-      dev: { LESSON, applyPaint, HANGAR, finish, flight: () => FL, dailyFor, daily, addXP, rankOf, locked, traffic, RB, RP, PXK, setWeather, setSeason, startReplay, radio, S, CH, DEFS, save, touch, au, BAL, HUNT, BR, LH, hotAir: () => hotAir, boats: () => boats, birds: () => birds, ufo: () => ufo, startChallenge, free, course, spawnAir, state: () => ({ boost, boostOn, now, trauma, smokeOn, speedNow, aglNow }), setBoost: (v) => (boost = v) },
+      dev: { FIRST, badge, paintCheck, setPaint, SHOTS, MAIL, RESCUE, drop, LH, BR, TWR, NXh, WATER, FIELD, LESSON, applyPaint, HANGAR, finish, flight: () => FL, dailyFor, daily, addXP, rankOf, locked, traffic, RB, RP, PXK, setWeather, setSeason, startReplay, radio, S, CH, DEFS, save, touch, au, BAL, HUNT, BR, LH, hotAir: () => hotAir, boats: () => boats, birds: () => birds, ufo: () => ufo, startChallenge, free, course, spawnAir, state: () => ({ boost, boostOn, now, trauma, smokeOn, speedNow, aglNow }), setBoost: (v) => (boost = v) },
     };
   })();
 
